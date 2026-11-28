@@ -29,6 +29,17 @@
         </developer>
     </developers>
 
+    <scm>
+        <url>https://github.com/b1sted/java-below-bytecode</url>
+        <connection>scm:git:https://github.com/b1sted/java-below-bytecode.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/b1sted/java-below-bytecode.git</developerConnection>
+    </scm>
+
+    <issueManagement>
+        <system>GitHub Issues</system>
+        <url>https://github.com/b1sted/java-below-bytecode/issues</url>
+    </issueManagement>
+
     <properties>
         <maven.compiler.release>27</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
