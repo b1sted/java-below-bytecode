@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.png binary
+*.pdf binary
+*.webp binary
+*.jar binary
+
+*.java text diff=java
+*.xml text diff=xml
+*.yml text diff=yaml
+*.yaml text diff=yaml
+*.md text diff=markdown

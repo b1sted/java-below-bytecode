@@ -1,0 +1,27 @@
+# Артефакты сборки Maven
+target/
+*.class
+
+# Виртуальные окружения и кэш Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Локальные результаты прогонов: эталонные логи лежат в results/
+results.csv
+jmh-result.*
+*.jfr
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+
+# Maven Wrapper: скрипты и свойства версионируются, дистрибутив — нет
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE и файлы операционной системы
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
