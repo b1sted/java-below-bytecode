@@ -1,0 +1,349 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --add-modules jdk.incubator.vector
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.VectorBenchmark.scalarCosine
+
+# Run progress: 0.00% complete, ETA 00:02:30
+# Fork: 1 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 838.902 ns/op
+# Warmup Iteration   2: 826.761 ns/op
+# Warmup Iteration   3: 823.010 ns/op
+# Warmup Iteration   4: 822.995 ns/op
+# Warmup Iteration   5: 822.992 ns/op
+Iteration   1: 822.985 ns/op
+Iteration   2: 822.971 ns/op
+Iteration   3: 823.003 ns/op
+Iteration   4: 822.988 ns/op
+Iteration   5: 823.467 ns/op
+Iteration   6: 823.066 ns/op
+Iteration   7: 823.033 ns/op
+Iteration   8: 823.027 ns/op
+Iteration   9: 823.095 ns/op
+Iteration  10: 823.092 ns/op
+
+# Run progress: 10.00% complete, ETA 00:02:16
+# Fork: 2 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 836.912 ns/op
+# Warmup Iteration   2: 823.752 ns/op
+# Warmup Iteration   3: 823.325 ns/op
+# Warmup Iteration   4: 823.073 ns/op
+# Warmup Iteration   5: 823.031 ns/op
+Iteration   1: 823.039 ns/op
+Iteration   2: 823.006 ns/op
+Iteration   3: 822.995 ns/op
+Iteration   4: 823.012 ns/op
+Iteration   5: 823.016 ns/op
+Iteration   6: 823.029 ns/op
+Iteration   7: 823.023 ns/op
+Iteration   8: 823.028 ns/op
+Iteration   9: 823.030 ns/op
+Iteration  10: 823.017 ns/op
+
+
+Result "ru.b1sted.VectorBenchmark.scalarCosine":
+  823.046 ±(99.9%) 0.090 ns/op [Average]
+  (min, avg, max) = (822.971, 823.046, 823.467), stdev = 0.104
+  CI (99.9%): [822.956, 823.136] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --add-modules jdk.incubator.vector
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.VectorBenchmark.vectorBasicCosine
+
+# Run progress: 20.00% complete, ETA 00:02:00
+# Fork: 1 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 137.454 ns/op
+# Warmup Iteration   2: 133.392 ns/op
+# Warmup Iteration   3: 132.745 ns/op
+# Warmup Iteration   4: 132.730 ns/op
+# Warmup Iteration   5: 132.742 ns/op
+Iteration   1: 132.789 ns/op
+Iteration   2: 132.774 ns/op
+Iteration   3: 132.848 ns/op
+Iteration   4: 132.818 ns/op
+Iteration   5: 132.812 ns/op
+Iteration   6: 132.814 ns/op
+Iteration   7: 132.815 ns/op
+Iteration   8: 132.813 ns/op
+Iteration   9: 132.811 ns/op
+Iteration  10: 132.818 ns/op
+
+# Run progress: 30.00% complete, ETA 00:01:45
+# Fork: 2 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 139.121 ns/op
+# Warmup Iteration   2: 133.698 ns/op
+# Warmup Iteration   3: 133.621 ns/op
+# Warmup Iteration   4: 133.571 ns/op
+# Warmup Iteration   5: 133.562 ns/op
+Iteration   1: 133.566 ns/op
+Iteration   2: 133.564 ns/op
+Iteration   3: 133.601 ns/op
+Iteration   4: 133.600 ns/op
+Iteration   5: 133.606 ns/op
+Iteration   6: 133.605 ns/op
+Iteration   7: 133.611 ns/op
+Iteration   8: 133.604 ns/op
+Iteration   9: 133.607 ns/op
+Iteration  10: 133.602 ns/op
+
+
+Result "ru.b1sted.VectorBenchmark.vectorBasicCosine":
+  133.204 ±(99.9%) 0.350 ns/op [Average]
+  (min, avg, max) = (132.774, 133.204, 133.611), stdev = 0.403
+  CI (99.9%): [132.854, 133.554] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --add-modules jdk.incubator.vector
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.VectorBenchmark.vectorOffHeapCosine
+
+# Run progress: 40.00% complete, ETA 00:01:30
+# Fork: 1 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 141.186 ns/op
+# Warmup Iteration   2: 135.733 ns/op
+# Warmup Iteration   3: 135.837 ns/op
+# Warmup Iteration   4: 135.817 ns/op
+# Warmup Iteration   5: 136.094 ns/op
+Iteration   1: 135.794 ns/op
+Iteration   2: 135.787 ns/op
+Iteration   3: 135.804 ns/op
+Iteration   4: 135.799 ns/op
+Iteration   5: 135.797 ns/op
+Iteration   6: 135.784 ns/op
+Iteration   7: 135.858 ns/op
+Iteration   8: 135.853 ns/op
+Iteration   9: 135.855 ns/op
+Iteration  10: 135.859 ns/op
+
+# Run progress: 50.00% complete, ETA 00:01:15
+# Fork: 2 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 141.047 ns/op
+# Warmup Iteration   2: 135.511 ns/op
+# Warmup Iteration   3: 135.444 ns/op
+# Warmup Iteration   4: 135.453 ns/op
+# Warmup Iteration   5: 135.447 ns/op
+Iteration   1: 135.448 ns/op
+Iteration   2: 135.436 ns/op
+Iteration   3: 135.461 ns/op
+Iteration   4: 135.435 ns/op
+Iteration   5: 135.462 ns/op
+Iteration   6: 135.449 ns/op
+Iteration   7: 135.444 ns/op
+Iteration   8: 135.447 ns/op
+Iteration   9: 135.449 ns/op
+Iteration  10: 135.444 ns/op
+
+
+Result "ru.b1sted.VectorBenchmark.vectorOffHeapCosine":
+  135.633 ±(99.9%) 0.167 ns/op [Average]
+  (min, avg, max) = (135.435, 135.633, 135.859), stdev = 0.192
+  CI (99.9%): [135.467, 135.800] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --add-modules jdk.incubator.vector
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.VectorBenchmark.vectorOffHeapUnrolled2xCosine
+
+# Run progress: 60.00% complete, ETA 00:01:00
+# Fork: 1 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 84.788 ns/op
+# Warmup Iteration   2: 80.136 ns/op
+# Warmup Iteration   3: 79.998 ns/op
+# Warmup Iteration   4: 79.962 ns/op
+# Warmup Iteration   5: 79.979 ns/op
+Iteration   1: 79.991 ns/op
+Iteration   2: 79.990 ns/op
+Iteration   3: 79.970 ns/op
+Iteration   4: 79.963 ns/op
+Iteration   5: 79.990 ns/op
+Iteration   6: 80.009 ns/op
+Iteration   7: 80.005 ns/op
+Iteration   8: 79.992 ns/op
+Iteration   9: 80.005 ns/op
+Iteration  10: 79.975 ns/op
+
+# Run progress: 70.00% complete, ETA 00:00:45
+# Fork: 2 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 84.998 ns/op
+# Warmup Iteration   2: 80.104 ns/op
+# Warmup Iteration   3: 80.017 ns/op
+# Warmup Iteration   4: 80.029 ns/op
+# Warmup Iteration   5: 80.036 ns/op
+Iteration   1: 79.996 ns/op
+Iteration   2: 79.934 ns/op
+Iteration   3: 80.041 ns/op
+Iteration   4: 80.009 ns/op
+Iteration   5: 79.986 ns/op
+Iteration   6: 80.029 ns/op
+Iteration   7: 80.005 ns/op
+Iteration   8: 79.968 ns/op
+Iteration   9: 80.013 ns/op
+Iteration  10: 79.984 ns/op
+
+
+Result "ru.b1sted.VectorBenchmark.vectorOffHeapUnrolled2xCosine":
+  79.993 ±(99.9%) 0.021 ns/op [Average]
+  (min, avg, max) = (79.934, 79.993, 80.041), stdev = 0.024
+  CI (99.9%): [79.972, 80.014] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --add-modules jdk.incubator.vector
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.VectorBenchmark.vectorUnrolled2xCosine
+
+# Run progress: 80.00% complete, ETA 00:00:30
+# Fork: 1 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 81.213 ns/op
+# Warmup Iteration   2: 79.669 ns/op
+# Warmup Iteration   3: 77.121 ns/op
+# Warmup Iteration   4: 77.081 ns/op
+# Warmup Iteration   5: 77.177 ns/op
+Iteration   1: 77.154 ns/op
+Iteration   2: 77.072 ns/op
+Iteration   3: 77.095 ns/op
+Iteration   4: 77.130 ns/op
+Iteration   5: 77.094 ns/op
+Iteration   6: 77.128 ns/op
+Iteration   7: 77.114 ns/op
+Iteration   8: 77.086 ns/op
+Iteration   9: 77.125 ns/op
+Iteration  10: 77.130 ns/op
+
+# Run progress: 90.00% complete, ETA 00:00:15
+# Fork: 2 of 2
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 81.375 ns/op
+# Warmup Iteration   2: 79.462 ns/op
+# Warmup Iteration   3: 76.792 ns/op
+# Warmup Iteration   4: 76.759 ns/op
+# Warmup Iteration   5: 76.764 ns/op
+Iteration   1: 76.761 ns/op
+Iteration   2: 76.722 ns/op
+Iteration   3: 76.735 ns/op
+Iteration   4: 76.756 ns/op
+Iteration   5: 76.750 ns/op
+Iteration   6: 76.758 ns/op
+Iteration   7: 76.759 ns/op
+Iteration   8: 76.786 ns/op
+Iteration   9: 76.779 ns/op
+Iteration  10: 76.785 ns/op
+
+
+Result "ru.b1sted.VectorBenchmark.vectorUnrolled2xCosine":
+  76.936 ±(99.9%) 0.159 ns/op [Average]
+  (min, avg, max) = (76.722, 76.936, 77.154), stdev = 0.183
+  CI (99.9%): [76.777, 77.095] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:02:31
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                      Mode  Cnt    Score   Error  Units
+VectorBenchmark.scalarCosine                   avgt   20  823.046 ± 0.090  ns/op
+VectorBenchmark.vectorBasicCosine              avgt   20  133.204 ± 0.350  ns/op
+VectorBenchmark.vectorOffHeapCosine            avgt   20  135.633 ± 0.167  ns/op
+VectorBenchmark.vectorOffHeapUnrolled2xCosine  avgt   20   79.993 ± 0.021  ns/op
+VectorBenchmark.vectorUnrolled2xCosine         avgt   20   76.936 ± 0.159  ns/op

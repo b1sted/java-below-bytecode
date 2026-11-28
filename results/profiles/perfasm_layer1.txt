@@ -1,0 +1,193 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.readRandomFFMConfined
+
+# Run progress: 0.00% complete, ETA 00:00:18
+# Fork: 1 of 1
+# Preparing profilers: LinuxPerfAsmProfiler 
+# Profilers consume stdout and stderr from target VM, use -v EXTRA to copy to console
+# Warmup Iteration   1: 7063.363 us/op
+# Warmup Iteration   2: 5148.985 us/op
+# Warmup Iteration   3: 5141.610 us/op
+Iteration   1: 5142.727 us/op
+Iteration   2: 5140.105 us/op
+Iteration   3: 5135.723 us/op
+# Processing profiler results: LinuxPerfAsmProfiler 
+
+
+Result "ru.b1sted.OffHeapBenchmark.readRandomFFMConfined":
+  5139.518 ±(99.9%) 64.563 us/op [Average]
+  (min, avg, max) = (5135.723, 5139.518, 5142.727), stdev = 3.539
+  CI (99.9%): [5074.955, 5204.081] (assumes normal distribution)
+
+Secondary result "ru.b1sted.OffHeapBenchmark.readRandomFFMConfined:asm":
+PrintAssembly processed: 316704 total address lines.
+Perf output processed (skipped 4.698 seconds):
+ Column 1: cycles (0 events)
+
+WARNING: No hottest code region above the threshold (10.00%) for disassembly.
+Use "hotThreshold" profiler option to lower the filter threshold.
+
+....[Hottest Regions]...............................................................................
+....................................................................................................
+          <totals>
+
+....[Hottest Methods (after inlining)]..............................................................
+....................................................................................................
+          <totals>
+
+....[Distribution by Source]........................................................................
+....................................................................................................
+          <totals>
+
+WARNING: The perf event count is suspiciously low (0). The performance data might be
+inaccurate or misleading. Try to do the profiling again, or tune up the sampling frequency.
+With some profilers on Mac OS X, System Integrity Protection (SIP) may prevent profiling.
+In such case, temporarily disabling SIP with 'csrutil disable' might help.
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.readRandomUnsafe
+
+# Run progress: 33.33% complete, ETA 00:00:18
+# Fork: 1 of 1
+# Preparing profilers: LinuxPerfAsmProfiler 
+# Profilers consume stdout and stderr from target VM, use -v EXTRA to copy to console
+# Warmup Iteration   1: 3592.614 us/op
+# Warmup Iteration   2: 3504.896 us/op
+# Warmup Iteration   3: 3476.086 us/op
+Iteration   1: 3477.052 us/op
+Iteration   2: 3476.170 us/op
+Iteration   3: 3471.719 us/op
+# Processing profiler results: LinuxPerfAsmProfiler 
+
+
+Result "ru.b1sted.OffHeapBenchmark.readRandomUnsafe":
+  3474.980 ±(99.9%) 52.148 us/op [Average]
+  (min, avg, max) = (3471.719, 3474.980, 3477.052), stdev = 2.858
+  CI (99.9%): [3422.832, 3527.129] (assumes normal distribution)
+
+Secondary result "ru.b1sted.OffHeapBenchmark.readRandomUnsafe:asm":
+PrintAssembly processed: 270428 total address lines.
+Perf output processed (skipped 4.621 seconds):
+ Column 1: cycles (0 events)
+
+WARNING: No hottest code region above the threshold (10.00%) for disassembly.
+Use "hotThreshold" profiler option to lower the filter threshold.
+
+....[Hottest Regions]...............................................................................
+....................................................................................................
+          <totals>
+
+....[Hottest Methods (after inlining)]..............................................................
+....................................................................................................
+          <totals>
+
+....[Distribution by Source]........................................................................
+....................................................................................................
+          <totals>
+
+WARNING: The perf event count is suspiciously low (0). The performance data might be
+inaccurate or misleading. Try to do the profiling again, or tune up the sampling frequency.
+With some profilers on Mac OS X, System Integrity Protection (SIP) may prevent profiling.
+In such case, temporarily disabling SIP with 'csrutil disable' might help.
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.writePreallocatedFFMConfined
+
+# Run progress: 66.67% complete, ETA 00:00:08
+# Fork: 1 of 1
+# Preparing profilers: LinuxPerfAsmProfiler 
+# Profilers consume stdout and stderr from target VM, use -v EXTRA to copy to console
+# Warmup Iteration   1: 1536.870 us/op
+# Warmup Iteration   2: 1169.677 us/op
+# Warmup Iteration   3: 1173.270 us/op
+Iteration   1: 1170.211 us/op
+Iteration   2: 1169.840 us/op
+Iteration   3: 1172.001 us/op
+# Processing profiler results: LinuxPerfAsmProfiler 
+
+
+Result "ru.b1sted.OffHeapBenchmark.writePreallocatedFFMConfined":
+  1170.684 ±(99.9%) 21.084 us/op [Average]
+  (min, avg, max) = (1169.840, 1170.684, 1172.001), stdev = 1.156
+  CI (99.9%): [1149.600, 1191.768] (assumes normal distribution)
+
+Secondary result "ru.b1sted.OffHeapBenchmark.writePreallocatedFFMConfined:asm":
+PrintAssembly processed: 306113 total address lines.
+Perf output processed (skipped 4.586 seconds):
+ Column 1: cycles (0 events)
+
+WARNING: No hottest code region above the threshold (10.00%) for disassembly.
+Use "hotThreshold" profiler option to lower the filter threshold.
+
+....[Hottest Regions]...............................................................................
+....................................................................................................
+          <totals>
+
+....[Hottest Methods (after inlining)]..............................................................
+....................................................................................................
+          <totals>
+
+....[Distribution by Source]........................................................................
+....................................................................................................
+          <totals>
+
+WARNING: The perf event count is suspiciously low (0). The performance data might be
+inaccurate or misleading. Try to do the profiling again, or tune up the sampling frequency.
+With some profilers on Mac OS X, System Integrity Protection (SIP) may prevent profiling.
+In such case, temporarily disabling SIP with 'csrutil disable' might help.
+
+
+# Run complete. Total time: 00:00:26
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                          Mode  Cnt     Score    Error  Units
+OffHeapBenchmark.readRandomFFMConfined             avgt    3  5139.518 ± 64.563  us/op
+OffHeapBenchmark.readRandomFFMConfined:asm         avgt            NaN             ---
+OffHeapBenchmark.readRandomUnsafe                  avgt    3  3474.980 ± 52.148  us/op
+OffHeapBenchmark.readRandomUnsafe:asm              avgt            NaN             ---
+OffHeapBenchmark.writePreallocatedFFMConfined      avgt    3  1170.684 ± 21.084  us/op
+OffHeapBenchmark.writePreallocatedFFMConfined:asm  avgt            NaN             ---
