@@ -1,0 +1,467 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/home/basted/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.allocAndWriteFFMConfined
+
+# Run progress: 0.00% complete, ETA 00:04:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 2228.658 us/op
+# Warmup Iteration   2: 2140.022 us/op
+# Warmup Iteration   3: 2129.469 us/op
+# Warmup Iteration   4: 2128.942 us/op
+# Warmup Iteration   5: 2131.813 us/op
+Iteration   1: 2127.473 us/op
+Iteration   2: 2135.040 us/op
+Iteration   3: 2128.350 us/op
+Iteration   4: 2129.840 us/op
+Iteration   5: 2131.351 us/op
+Iteration   6: 2132.941 us/op
+Iteration   7: 2127.489 us/op
+Iteration   8: 2125.332 us/op
+Iteration   9: 2127.972 us/op
+Iteration  10: 2125.874 us/op
+
+# Run progress: 6.25% complete, ETA 00:03:47
+# Fork: 2 of 2
+# Warmup Iteration   1: 2306.777 us/op
+# Warmup Iteration   2: 2192.773 us/op
+# Warmup Iteration   3: 2189.211 us/op
+# Warmup Iteration   4: 2190.317 us/op
+# Warmup Iteration   5: 2192.674 us/op
+Iteration   1: 2191.348 us/op
+Iteration   2: 2190.448 us/op
+Iteration   3: 2190.698 us/op
+Iteration   4: 2192.211 us/op
+Iteration   5: 2191.829 us/op
+Iteration   6: 2191.350 us/op
+Iteration   7: 2206.266 us/op
+Iteration   8: 2233.654 us/op
+Iteration   9: 2233.335 us/op
+Iteration  10: 2230.735 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.allocAndWriteFFMConfined":
+  2167.177 ±(99.9%) 35.857 us/op [Average]
+  (min, avg, max) = (2125.332, 2167.177, 2233.654), stdev = 41.293
+  CI (99.9%): [2131.320, 2203.034] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.allocAndWriteUnsafeRaw
+
+# Run progress: 12.50% complete, ETA 00:03:32
+# Fork: 1 of 2
+# Warmup Iteration   1: 1189.231 us/op
+# Warmup Iteration   2: 1174.255 us/op
+# Warmup Iteration   3: 1171.100 us/op
+# Warmup Iteration   4: 1177.664 us/op
+# Warmup Iteration   5: 1174.068 us/op
+Iteration   1: 1177.206 us/op
+Iteration   2: 1168.108 us/op
+Iteration   3: 1172.588 us/op
+Iteration   4: 1175.760 us/op
+Iteration   5: 1177.215 us/op
+Iteration   6: 1175.952 us/op
+Iteration   7: 1176.650 us/op
+Iteration   8: 1168.522 us/op
+Iteration   9: 1177.799 us/op
+Iteration  10: 1176.333 us/op
+
+# Run progress: 18.75% complete, ETA 00:03:17
+# Fork: 2 of 2
+# Warmup Iteration   1: 1212.542 us/op
+# Warmup Iteration   2: 1200.264 us/op
+# Warmup Iteration   3: 1196.973 us/op
+# Warmup Iteration   4: 1199.985 us/op
+# Warmup Iteration   5: 1199.078 us/op
+Iteration   1: 1197.200 us/op
+Iteration   2: 1199.115 us/op
+Iteration   3: 1199.049 us/op
+Iteration   4: 1198.992 us/op
+Iteration   5: 1197.616 us/op
+Iteration   6: 1198.731 us/op
+Iteration   7: 1198.828 us/op
+Iteration   8: 1198.828 us/op
+Iteration   9: 1199.707 us/op
+Iteration  10: 1199.177 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.allocAndWriteUnsafeRaw":
+  1186.669 ±(99.9%) 10.964 us/op [Average]
+  (min, avg, max) = (1168.108, 1186.669, 1199.707), stdev = 12.627
+  CI (99.9%): [1175.705, 1197.633] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.readRandomFFMConfined
+
+# Run progress: 25.00% complete, ETA 00:03:01
+# Fork: 1 of 2
+# Warmup Iteration   1: 5384.232 us/op
+# Warmup Iteration   2: 5134.528 us/op
+# Warmup Iteration   3: 5131.146 us/op
+# Warmup Iteration   4: 5131.017 us/op
+# Warmup Iteration   5: 5129.107 us/op
+Iteration   1: 5124.980 us/op
+Iteration   2: 5128.696 us/op
+Iteration   3: 5130.057 us/op
+Iteration   4: 5128.931 us/op
+Iteration   5: 5121.064 us/op
+Iteration   6: 5129.415 us/op
+Iteration   7: 5130.159 us/op
+Iteration   8: 5129.031 us/op
+Iteration   9: 5130.143 us/op
+Iteration  10: 5125.528 us/op
+
+# Run progress: 31.25% complete, ETA 00:02:46
+# Fork: 2 of 2
+# Warmup Iteration   1: 5381.724 us/op
+# Warmup Iteration   2: 5128.730 us/op
+# Warmup Iteration   3: 5126.432 us/op
+# Warmup Iteration   4: 5124.877 us/op
+# Warmup Iteration   5: 5124.760 us/op
+Iteration   1: 5126.505 us/op
+Iteration   2: 5124.957 us/op
+Iteration   3: 5124.284 us/op
+Iteration   4: 5127.008 us/op
+Iteration   5: 5140.172 us/op
+Iteration   6: 5134.391 us/op
+Iteration   7: 5128.701 us/op
+Iteration   8: 5132.687 us/op
+Iteration   9: 5131.792 us/op
+Iteration  10: 5131.546 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.readRandomFFMConfined":
+  5129.002 ±(99.9%) 3.596 us/op [Average]
+  (min, avg, max) = (5121.064, 5129.002, 5140.172), stdev = 4.141
+  CI (99.9%): [5125.406, 5132.598] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.readRandomFFMGlobal
+
+# Run progress: 37.50% complete, ETA 00:02:31
+# Fork: 1 of 2
+# Warmup Iteration   1: 5368.085 us/op
+# Warmup Iteration   2: 5141.196 us/op
+# Warmup Iteration   3: 5139.769 us/op
+# Warmup Iteration   4: 5138.366 us/op
+# Warmup Iteration   5: 5138.810 us/op
+Iteration   1: 5139.294 us/op
+Iteration   2: 5138.955 us/op
+Iteration   3: 5138.935 us/op
+Iteration   4: 5137.856 us/op
+Iteration   5: 5141.522 us/op
+Iteration   6: 5136.637 us/op
+Iteration   7: 5140.336 us/op
+Iteration   8: 5139.431 us/op
+Iteration   9: 5138.503 us/op
+Iteration  10: 5137.041 us/op
+
+# Run progress: 43.75% complete, ETA 00:02:16
+# Fork: 2 of 2
+# Warmup Iteration   1: 5373.041 us/op
+# Warmup Iteration   2: 5155.962 us/op
+# Warmup Iteration   3: 5125.163 us/op
+# Warmup Iteration   4: 5128.877 us/op
+# Warmup Iteration   5: 5126.860 us/op
+Iteration   1: 5129.342 us/op
+Iteration   2: 5130.615 us/op
+Iteration   3: 5128.530 us/op
+Iteration   4: 5129.724 us/op
+Iteration   5: 5125.190 us/op
+Iteration   6: 5127.834 us/op
+Iteration   7: 5128.340 us/op
+Iteration   8: 5127.607 us/op
+Iteration   9: 5125.514 us/op
+Iteration  10: 5125.645 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.readRandomFFMGlobal":
+  5133.343 ±(99.9%) 5.109 us/op [Average]
+  (min, avg, max) = (5125.190, 5133.343, 5141.522), stdev = 5.883
+  CI (99.9%): [5128.234, 5138.451] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.readRandomFFMShared
+
+# Run progress: 50.00% complete, ETA 00:02:01
+# Fork: 1 of 2
+# Warmup Iteration   1: 5339.797 us/op
+# Warmup Iteration   2: 5136.796 us/op
+# Warmup Iteration   3: 5125.884 us/op
+# Warmup Iteration   4: 5129.120 us/op
+# Warmup Iteration   5: 5130.047 us/op
+Iteration   1: 5130.007 us/op
+Iteration   2: 5128.126 us/op
+Iteration   3: 5130.726 us/op
+Iteration   4: 5130.796 us/op
+Iteration   5: 5129.791 us/op
+Iteration   6: 5128.747 us/op
+Iteration   7: 5132.315 us/op
+Iteration   8: 5126.783 us/op
+Iteration   9: 5128.888 us/op
+Iteration  10: 5127.376 us/op
+
+# Run progress: 56.25% complete, ETA 00:01:46
+# Fork: 2 of 2
+# Warmup Iteration   1: 5354.453 us/op
+# Warmup Iteration   2: 5139.260 us/op
+# Warmup Iteration   3: 5136.913 us/op
+# Warmup Iteration   4: 5136.669 us/op
+# Warmup Iteration   5: 5136.653 us/op
+Iteration   1: 5137.039 us/op
+Iteration   2: 5138.455 us/op
+Iteration   3: 5136.712 us/op
+Iteration   4: 5139.523 us/op
+Iteration   5: 5136.499 us/op
+Iteration   6: 5136.932 us/op
+Iteration   7: 5136.048 us/op
+Iteration   8: 5132.997 us/op
+Iteration   9: 5138.707 us/op
+Iteration  10: 5142.615 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.readRandomFFMShared":
+  5133.454 ±(99.9%) 4.078 us/op [Average]
+  (min, avg, max) = (5126.783, 5133.454, 5142.615), stdev = 4.696
+  CI (99.9%): [5129.376, 5137.532] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.readRandomUnsafe
+
+# Run progress: 62.50% complete, ETA 00:01:30
+# Fork: 1 of 2
+# Warmup Iteration   1: 3526.720 us/op
+# Warmup Iteration   2: 3472.971 us/op
+# Warmup Iteration   3: 3463.668 us/op
+# Warmup Iteration   4: 3465.190 us/op
+# Warmup Iteration   5: 3463.717 us/op
+Iteration   1: 3470.539 us/op
+Iteration   2: 3461.084 us/op
+Iteration   3: 3462.592 us/op
+Iteration   4: 3465.362 us/op
+Iteration   5: 3470.513 us/op
+Iteration   6: 3462.174 us/op
+Iteration   7: 3470.215 us/op
+Iteration   8: 3465.151 us/op
+Iteration   9: 3467.021 us/op
+Iteration  10: 3461.562 us/op
+
+# Run progress: 68.75% complete, ETA 00:01:15
+# Fork: 2 of 2
+# Warmup Iteration   1: 3516.873 us/op
+# Warmup Iteration   2: 3482.455 us/op
+# Warmup Iteration   3: 3481.291 us/op
+# Warmup Iteration   4: 3479.052 us/op
+# Warmup Iteration   5: 3478.774 us/op
+Iteration   1: 3480.613 us/op
+Iteration   2: 3482.330 us/op
+Iteration   3: 3483.995 us/op
+Iteration   4: 3473.839 us/op
+Iteration   5: 3459.876 us/op
+Iteration   6: 3462.125 us/op
+Iteration   7: 3455.460 us/op
+Iteration   8: 3482.291 us/op
+Iteration   9: 3459.951 us/op
+Iteration  10: 3461.742 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.readRandomUnsafe":
+  3467.922 ±(99.9%) 7.471 us/op [Average]
+  (min, avg, max) = (3455.460, 3467.922, 3483.995), stdev = 8.604
+  CI (99.9%): [3460.451, 3475.393] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.writePreallocatedFFMConfined
+
+# Run progress: 75.00% complete, ETA 00:01:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 1225.509 us/op
+# Warmup Iteration   2: 1178.921 us/op
+# Warmup Iteration   3: 1181.851 us/op
+# Warmup Iteration   4: 1181.241 us/op
+# Warmup Iteration   5: 1179.866 us/op
+Iteration   1: 1181.377 us/op
+Iteration   2: 1176.822 us/op
+Iteration   3: 1178.865 us/op
+Iteration   4: 1180.440 us/op
+Iteration   5: 1179.695 us/op
+Iteration   6: 1179.732 us/op
+Iteration   7: 1180.665 us/op
+Iteration   8: 1182.964 us/op
+Iteration   9: 1181.575 us/op
+Iteration  10: 1178.832 us/op
+
+# Run progress: 81.25% complete, ETA 00:00:45
+# Fork: 2 of 2
+# Warmup Iteration   1: 1222.322 us/op
+# Warmup Iteration   2: 1180.846 us/op
+# Warmup Iteration   3: 1182.908 us/op
+# Warmup Iteration   4: 1179.635 us/op
+# Warmup Iteration   5: 1179.447 us/op
+Iteration   1: 1178.978 us/op
+Iteration   2: 1178.931 us/op
+Iteration   3: 1182.555 us/op
+Iteration   4: 1179.917 us/op
+Iteration   5: 1185.380 us/op
+Iteration   6: 1175.747 us/op
+Iteration   7: 1180.745 us/op
+Iteration   8: 1176.731 us/op
+Iteration   9: 1174.620 us/op
+Iteration  10: 1179.008 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.writePreallocatedFFMConfined":
+  1179.679 ±(99.9%) 2.197 us/op [Average]
+  (min, avg, max) = (1174.620, 1179.679, 1185.380), stdev = 2.530
+  CI (99.9%): [1177.482, 1181.875] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 27, OpenJDK 64-Bit Server VM, 27+35-2325
+# VM invoker: /home/basted/.jdks/openjdk-27/bin/java
+# VM options: --sun-misc-unsafe-memory-access=allow
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ru.b1sted.OffHeapBenchmark.writePreallocatedUnsafe
+
+# Run progress: 87.50% complete, ETA 00:00:30
+# Fork: 1 of 2
+# Warmup Iteration   1: 1161.814 us/op
+# Warmup Iteration   2: 1154.397 us/op
+# Warmup Iteration   3: 1156.171 us/op
+# Warmup Iteration   4: 1154.111 us/op
+# Warmup Iteration   5: 1155.098 us/op
+Iteration   1: 1154.838 us/op
+Iteration   2: 1155.502 us/op
+Iteration   3: 1155.002 us/op
+Iteration   4: 1153.887 us/op
+Iteration   5: 1154.744 us/op
+Iteration   6: 1150.217 us/op
+Iteration   7: 1155.556 us/op
+Iteration   8: 1156.445 us/op
+Iteration   9: 1154.306 us/op
+Iteration  10: 1153.552 us/op
+
+# Run progress: 93.75% complete, ETA 00:00:15
+# Fork: 2 of 2
+# Warmup Iteration   1: 1229.954 us/op
+# Warmup Iteration   2: 1223.080 us/op
+# Warmup Iteration   3: 1222.580 us/op
+# Warmup Iteration   4: 1222.017 us/op
+# Warmup Iteration   5: 1220.762 us/op
+Iteration   1: 1221.822 us/op
+Iteration   2: 1219.789 us/op
+Iteration   3: 1221.080 us/op
+Iteration   4: 1226.669 us/op
+Iteration   5: 1225.722 us/op
+Iteration   6: 1225.703 us/op
+Iteration   7: 1226.099 us/op
+Iteration   8: 1225.786 us/op
+Iteration   9: 1225.811 us/op
+Iteration  10: 1225.956 us/op
+
+
+Result "ru.b1sted.OffHeapBenchmark.writePreallocatedUnsafe":
+  1189.424 ±(99.9%) 31.252 us/op [Average]
+  (min, avg, max) = (1150.217, 1189.424, 1226.669), stdev = 35.990
+  CI (99.9%): [1158.173, 1220.676] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:04:02
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                        Mode  Cnt     Score    Error  Units
+OffHeapBenchmark.allocAndWriteFFMConfined      avgt   20  2167.177 ± 35.857  us/op
+OffHeapBenchmark.allocAndWriteUnsafeRaw        avgt   20  1186.669 ± 10.964  us/op
+OffHeapBenchmark.readRandomFFMConfined         avgt   20  5129.002 ±  3.596  us/op
+OffHeapBenchmark.readRandomFFMGlobal           avgt   20  5133.343 ±  5.109  us/op
+OffHeapBenchmark.readRandomFFMShared           avgt   20  5133.454 ±  4.078  us/op
+OffHeapBenchmark.readRandomUnsafe              avgt   20  3467.922 ±  7.471  us/op
+OffHeapBenchmark.writePreallocatedFFMConfined  avgt   20  1179.679 ±  2.197  us/op
+OffHeapBenchmark.writePreallocatedUnsafe       avgt   20  1189.424 ± 31.252  us/op

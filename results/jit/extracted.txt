@@ -1,0 +1,1182 @@
+=== OffHeapBenchmark::writePreallocatedFFMConfined ===
+Compiled method (c2) 247  908       4       ru.b1sted.OffHeapBenchmark::writePreallocatedFFMConfined (101 bytes)
+ total in heap  [0x00007f5fc3fda788,0x00007f5fc3fdac28] = 1184
+ constants      [0x00007f5fc3fda880,0x00007f5fc3fda8a0] = 32
+ main code      [0x00007f5fc3fda8a0,0x00007f5fc3fdac18] = 888
+ stub code      [0x00007f5fc3fdac18,0x00007f5fc3fdac20] = 8
+ oops           [0x00007f5fc3fdac20,0x00007f5fc3fdac28] = 8
+ mutable data [0x000055c1a2d4a8f0,0x000055c1a2d4aab0] = 448
+ relocation     [0x000055c1a2d4a8f0,0x000055c1a2d4a920] = 48
+ metadata       [0x000055c1a2d4a920,0x000055c1a2d4aab0] = 400
+ immutable data [0x000055c1a2d4a7d0,0x000055c1a2d4a8e4] = 276
+ dependencies   [0x000055c1a2d4a7d0,0x000055c1a2d4a858] = 136
+ nul chk table  [0x000055c1a2d4a858,0x000055c1a2d4a870] = 24
+ scopes pcs     [0x000055c1a2d4a870,0x000055c1a2d4a8b0] = 64
+ scopes data    [0x000055c1a2d4a8b0,0x000055c1a2d4a8e0] = 48
+
+[Disassembly]
+--------------------------------------------------------------------------------
+
+[Constant Pool]
+             Address          hex4                    hex8      
+  0x00007f5fc3fda880:   0x00000000      0x4059200000000000      
+  0x00007f5fc3fda884:   0x40592000                              
+  0x00007f5fc3fda888:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x00007f5fc3fda88c:   0xf4f4f4f4                              
+  0x00007f5fc3fda890:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x00007f5fc3fda894:   0xf4f4f4f4                              
+  0x00007f5fc3fda898:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x00007f5fc3fda89c:   0xf4f4f4f4                              
+
+--------------------------------------------------------------------------------
+
+[Instructions begin]
+  0x00007f5fc3fda8a0:   nop		word ptr [rax + rax];   {other}
+  0x00007f5fc3fda8ab:   nop		
+[Entry Point]
+  # {method} {0x00007f5f88457a70} 'writePreallocatedFFMConfined' '()V' in 'ru/b1sted/OffHeapBenchmark'
+  #           [sp+0x20]  (sp of caller)
+  0x00007f5fc3fda8af:   mov		r10, qword ptr [rsi]
+  0x00007f5fc3fda8b2:   shr		r10, 0x2a
+  0x00007f5fc3fda8b6:   cmp		r10d, dword ptr [rax + 8]
+  0x00007f5fc3fda8ba:   jne		0x7f5fc38aa760      ;   {runtime_call ic_miss_blob (shared runtime)}
+[Verified Entry Point]
+  0x00007f5fc3fda8c0:   mov		dword ptr [rsp - 0x14000], eax
+  0x00007f5fc3fda8c7:   push		rbp
+  0x00007f5fc3fda8c8:   sub		rsp, 0x10
+  0x00007f5fc3fda8cc:   cmp		dword ptr [r15 + 0x20], 3
+  0x00007f5fc3fda8d4:   jne		0x7f5fc3fdac0a
+  0x00007f5fc3fda8da:   mov		r9, rsi
+  0x00007f5fc3fda8dd:   mov		r10d, dword ptr [rsi + 0x1c]
+  0x00007f5fc3fda8e1:   mov		r8d, dword ptr [r12 + r10*8 + 4]
+                                                            ; implicit exception: dispatches to 0x00007f5fc3fdabde
+  0x00007f5fc3fda8e6:   shr		r8d, 0xa
+  0x00007f5fc3fda8ea:   cmp		r8d, 0x432d         ;   {metadata('jdk/internal/foreign/NativeMemorySegmentImpl')}
+  0x00007f5fc3fda8f1:   jne		0x7f5fc3fdabde
+  0x00007f5fc3fda8f7:   shl		r10, 3
+  0x00007f5fc3fda8fb:   movzx		r8d, byte ptr [r10 + 0x10]
+  0x00007f5fc3fda900:   test		r8d, r8d
+  0x00007f5fc3fda903:   jne		0x7f5fc3fdabde
+  0x00007f5fc3fda909:   mov		r8, 0xfffffffffffffff9
+  0x00007f5fc3fda910:   add		r8, qword ptr [r10 + 8]
+  0x00007f5fc3fda914:   test		r8, r8
+  0x00007f5fc3fda917:   jl		0x7f5fc3fdabde
+  0x00007f5fc3fda91d:   mov		rcx, qword ptr [r10 + 0x18]
+  0x00007f5fc3fda921:   test		cl, 7
+  0x00007f5fc3fda924:   jne		0x7f5fc3fdabde
+  0x00007f5fc3fda92a:   mov		ebx, dword ptr [r10 + 0x14]
+  0x00007f5fc3fda92e:   mov		r10d, dword ptr [r12 + rbx*8 + 0x14]
+                                                            ; implicit exception: dispatches to 0x00007f5fc3fdabde
+  0x00007f5fc3fda933:   test		r10d, r10d
+  0x00007f5fc3fda936:   je		0x7f5fc3fdabde
+  0x00007f5fc3fda93c:   shl		r10, 3
+  0x00007f5fc3fda940:   mov		r11, qword ptr [r15 + 0x450]
+  0x00007f5fc3fda947:   cmp		r10, qword ptr [r11]
+  0x00007f5fc3fda94a:   jne		0x7f5fc3fdabde
+  0x00007f5fc3fda950:   mov		r11d, dword ptr [r12 + rbx*8 + 8]
+  0x00007f5fc3fda955:   test		r11d, r11d
+  0x00007f5fc3fda958:   jl		0x7f5fc3fdabde
+  0x00007f5fc3fda95e:   mov		r10d, 0x1e847e1
+  0x00007f5fc3fda964:   cmp		r8, 0x1e847e1
+  0x00007f5fc3fda96b:   mov		r11, r8
+  0x00007f5fc3fda96e:   cmovg		r11, r10
+  0x00007f5fc3fda972:   mov		r10d, r11d
+  0x00007f5fc3fda975:   test		r10d, r10d
+  0x00007f5fc3fda978:   je		0x7f5fc3fdabde
+  0x00007f5fc3fda97e:   cmp		r10d, 0x1e847e0
+  0x00007f5fc3fda985:   jbe		0x7f5fc3fdabde
+  0x00007f5fc3fda98b:   mov		r10d, 0x1e847e9
+  0x00007f5fc3fda991:   cmp		r8, 0x1e847e9
+  0x00007f5fc3fda998:   mov		r11, r8
+  0x00007f5fc3fda99b:   cmovg		r11, r10
+  0x00007f5fc3fda99f:   mov		r10d, 8
+  0x00007f5fc3fda9a5:   cmp		r11, 8
+  0x00007f5fc3fda9a9:   cmovl		r11, r10
+  0x00007f5fc3fda9ad:   mov		r11d, r11d
+  0x00007f5fc3fda9b0:   cmp		r11d, 8
+  0x00007f5fc3fda9b4:   je		0x7f5fc3fdabde
+  0x00007f5fc3fda9ba:   add		r11d, -8
+  0x00007f5fc3fda9be:   cmp		r11d, 0x1e847e0
+  0x00007f5fc3fda9c5:   jbe		0x7f5fc3fdabde
+  0x00007f5fc3fda9cb:   mov		r10d, 0x10
+  0x00007f5fc3fda9d1:   mov		r11d, 0x1e847f1
+  0x00007f5fc3fda9d7:   cmp		r8, 0x1e847f1
+  0x00007f5fc3fda9de:   mov		rdi, r8
+  0x00007f5fc3fda9e1:   cmovg		rdi, r11
+  0x00007f5fc3fda9e5:   cmp		rdi, 0x10
+  0x00007f5fc3fda9e9:   cmovl		rdi, r10            ;   {other}
+  0x00007f5fc3fda9ed:   mov		r11d, edi
+  0x00007f5fc3fda9f0:   cmp		r11d, 0x10
+  0x00007f5fc3fda9f4:   je		0x7f5fc3fdabde
+  0x00007f5fc3fda9fa:   add		r11d, -0x10
+  0x00007f5fc3fda9fe:   cmp		r11d, 0x1e847e0
+  0x00007f5fc3fdaa05:   jbe		0x7f5fc3fdabde
+  0x00007f5fc3fdaa0b:   mov		r10d, 0x18
+  0x00007f5fc3fdaa11:   mov		r11d, 0x1e847f9
+  0x00007f5fc3fdaa17:   cmp		r8, 0x1e847f9
+  0x00007f5fc3fdaa1e:   cmovg		r8, r11
+  0x00007f5fc3fdaa22:   cmp		r8, 0x18
+  0x00007f5fc3fdaa26:   cmovl		r8, r10
+  0x00007f5fc3fdaa2a:   mov		r11d, r8d
+  0x00007f5fc3fdaa2d:   cmp		r11d, 0x18
+  0x00007f5fc3fdaa31:   je		0x7f5fc3fdabde
+  0x00007f5fc3fdaa37:   add		r8, -0x18
+  0x00007f5fc3fdaa3b:   cmp		r8, 0x1e847e0
+  0x00007f5fc3fdaa42:   jbe		0x7f5fc3fdabde
+  0x00007f5fc3fdaa48:   mov		rax, rcx
+  0x00007f5fc3fdaa4b:   mov		qword ptr [rax], r12
+  0x00007f5fc3fdaa4e:   mov		r10d, 0xfa0
+  0x00007f5fc3fdaa54:   vmovsd		xmm0, qword ptr [rip - 0x1dc]
+                                                            ;   {section_word}
+  0x00007f5fc3fdaa5c:   vmovsd		qword ptr [rax + 8], xmm0
+  0x00007f5fc3fdaa61:   mov		qword ptr [rax + 0x10], 0xa
+  0x00007f5fc3fdaa69:   mov		qword ptr [rax + 0x18], 0x608f3d00
+  0x00007f5fc3fdaa71:   mov		r8d, 1
+  0x00007f5fc3fdaa77:   jmp		0x7f5fc3fdab68
+  0x00007f5fc3fdaa7c:   nop		dword ptr [rax]
+  0x00007f5fc3fdaa80:   mov		r8d, edi
+  0x00007f5fc3fdaa83:   movsxd		rbp, r8d
+  0x00007f5fc3fdaa86:   mov		rcx, rbp
+  0x00007f5fc3fdaa89:   shl		rcx, 5
+  0x00007f5fc3fdaa8d:   mov		rdi, rax
+  0x00007f5fc3fdaa90:   add		rdi, rcx
+  0x00007f5fc3fdaa93:   mov		qword ptr [rdi], rbp
+  0x00007f5fc3fdaa96:   lea		rcx, [rbp + 3]
+  0x00007f5fc3fdaa9a:   lea		rdx, [rbp + 2]
+  0x00007f5fc3fdaa9e:   vpxor		xmm0, xmm0, xmm0
+  0x00007f5fc3fdaaa2:   vcvtsi2sd		xmm0, xmm0, rcx
+  0x00007f5fc3fdaaa7:   vaddsd		xmm0, xmm0, qword ptr [rip - 0x22f]
+                                                            ;   {section_word}
+  0x00007f5fc3fdaaaf:   vpxor		xmm1, xmm1, xmm1
+  0x00007f5fc3fdaab3:   vcvtsi2sd		xmm1, xmm1, rdx
+  0x00007f5fc3fdaab8:   vaddsd		xmm1, xmm1, qword ptr [rip - 0x240]
+                                                            ;   {section_word}
+  0x00007f5fc3fdaac0:   lea		rsi, [rbp + 1]
+  0x00007f5fc3fdaac4:   vpxor		xmm2, xmm2, xmm2
+  0x00007f5fc3fdaac8:   vcvtsi2sd		xmm2, xmm2, rbp
+  0x00007f5fc3fdaacd:   vaddsd		xmm2, xmm2, qword ptr [rip - 0x255]
+                                                            ;   {section_word}
+  0x00007f5fc3fdaad5:   vmovsd		qword ptr [rdi + 8], xmm2
+  0x00007f5fc3fdaada:   mov		qword ptr [rdi + 0x10], 0xa
+  0x00007f5fc3fdaae2:   mov		qword ptr [rdi + 0x18], 0x608f3d00
+  0x00007f5fc3fdaaea:   mov		qword ptr [rdi + 0x20], rsi
+  0x00007f5fc3fdaaee:   vpxor		xmm2, xmm2, xmm2
+  0x00007f5fc3fdaaf2:   vcvtsi2sd		xmm2, xmm2, rsi
+  0x00007f5fc3fdaaf7:   vaddsd		xmm2, xmm2, qword ptr [rip - 0x27f]
+                                                            ;   {section_word}
+  0x00007f5fc3fdaaff:   vmovsd		qword ptr [rdi + 0x28], xmm2
+  0x00007f5fc3fdab04:   mov		qword ptr [rdi + 0x30], 0xa
+  0x00007f5fc3fdab0c:   mov		qword ptr [rdi + 0x38], 0x608f3d00
+  0x00007f5fc3fdab14:   mov		qword ptr [rdi + 0x40], rdx
+  0x00007f5fc3fdab18:   vmovsd		qword ptr [rdi + 0x48], xmm1
+  0x00007f5fc3fdab1d:   mov		qword ptr [rdi + 0x50], 0xa
+  0x00007f5fc3fdab25:   mov		qword ptr [rdi + 0x58], 0x608f3d00
+  0x00007f5fc3fdab2d:   mov		qword ptr [rdi + 0x60], rcx
+  0x00007f5fc3fdab31:   vmovsd		qword ptr [rdi + 0x68], xmm0
+  0x00007f5fc3fdab36:   mov		qword ptr [rdi + 0x70], 0xa
+  0x00007f5fc3fdab3e:   mov		qword ptr [rdi + 0x78], 0x608f3d00
+  0x00007f5fc3fdab46:   lea		edi, [r8 + 4]
+  0x00007f5fc3fdab4a:   cmp		edi, r11d
+  0x00007f5fc3fdab4d:   jl		0x7f5fc3fdaa80
+  0x00007f5fc3fdab53:   mov		rcx, qword ptr [r15 + 0x30]
+  0x00007f5fc3fdab57:   add		rbp, 4              ; ImmutableOopMap {r9=Oop rbx=NarrowOop }
+                                                            ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                                                            ; - (reexecute) ru.b1sted.OffHeapBenchmark::writePreallocatedFFMConfined@97 (line 134)
+  0x00007f5fc3fdab5b:   test		dword ptr [rcx], eax;   {poll}
+  0x00007f5fc3fdab5d:   cmp		edi, 0xf423d
+  0x00007f5fc3fdab63:   jge		0x7f5fc3fdab84
+  0x00007f5fc3fdab65:   mov		r8d, edi
+  0x00007f5fc3fdab68:   mov		r11d, 0xf423d
+  0x00007f5fc3fdab6e:   sub		r11d, r8d
+  0x00007f5fc3fdab71:   cmp		r11d, 0xfa0
+  0x00007f5fc3fdab78:   cmova		r11d, r10d
+  0x00007f5fc3fdab7c:   add		r11d, r8d
+  0x00007f5fc3fdab7f:   jmp		0x7f5fc3fdaa83
+  0x00007f5fc3fdab84:   add		r8d, 4
+  0x00007f5fc3fdab88:   movsxd		r10, r8d
+  0x00007f5fc3fdab8b:   mov		r11, r10
+  0x00007f5fc3fdab8e:   shl		r11, 5
+  0x00007f5fc3fdab92:   mov		r9, rax
+  0x00007f5fc3fdab95:   add		r9, r11
+  0x00007f5fc3fdab98:   mov		qword ptr [r9], r10
+  0x00007f5fc3fdab9b:   vpxor		xmm0, xmm0, xmm0
+  0x00007f5fc3fdab9f:   vcvtsi2sd		xmm0, xmm0, r10
+  0x00007f5fc3fdaba4:   vaddsd		xmm0, xmm0, qword ptr [rip - 0x32c]
+                                                            ;   {section_word}
+  0x00007f5fc3fdabac:   vmovsd		qword ptr [r9 + 8], xmm0
+  0x00007f5fc3fdabb2:   mov		qword ptr [r9 + 0x10], 0xa
+  0x00007f5fc3fdabba:   mov		qword ptr [r9 + 0x18], 0x608f3d00
+  0x00007f5fc3fdabc2:   inc		r8d
+  0x00007f5fc3fdabc5:   cmp		r8d, 0xf4240
+  0x00007f5fc3fdabcc:   jl		0x7f5fc3fdab88
+  0x00007f5fc3fdabce:   add		rsp, 0x10
+  0x00007f5fc3fdabd2:   pop		rbp
+  0x00007f5fc3fdabd3:   cmp		rsp, qword ptr [r15 + 0x28]
+                                                            ;   {poll_return}
+  0x00007f5fc3fdabd7:   ja		0x7f5fc3fdabf4
+  0x00007f5fc3fdabdd:   ret		
+  0x00007f5fc3fdabde:   mov		esi, 0xffffff6e
+  0x00007f5fc3fdabe3:   mov		rbp, r9
+  0x00007f5fc3fdabe6:   nop		
+  0x00007f5fc3fdabe7:   call		0x7f5fc3986460      ; ImmutableOopMap {rbp=Oop }
+... [truncated] ...
+
+=== OffHeapBenchmark::readRandomUnsafe ===
+Compiled method (c2) 146  846       4       ru.b1sted.OffHeapBenchmark::readRandomUnsafe (99 bytes)
+ total in heap  [0x00007f944ffd5008,0x00007f944ffd52d8] = 720
+ main code      [0x00007f944ffd5100,0x00007f944ffd52c8] = 456
+ stub code      [0x00007f944ffd52c8,0x00007f944ffd52d0] = 8
+ oops           [0x00007f944ffd52d0,0x00007f944ffd52d8] = 8
+ mutable data [0x00007f93ec0dc0d0,0x00007f93ec0dc118] = 72
+ relocation     [0x00007f93ec0dc0d0,0x00007f93ec0dc0e8] = 24
+ metadata       [0x00007f93ec0dc0e8,0x00007f93ec0dc118] = 48
+ immutable data [0x00007f93fc00ff90,0x00007f93fc01002c] = 156
+ dependencies   [0x00007f93fc00ff90,0x00007f93fc00ffa0] = 16
+ nul chk table  [0x00007f93fc00ffa0,0x00007f93fc00ffb0] = 16
+ scopes pcs     [0x00007f93fc00ffb0,0x00007f93fc00fff0] = 64
+ scopes data    [0x00007f93fc00fff0,0x00007f93fc010028] = 56
+
+[Disassembly]
+--------------------------------------------------------------------------------
+[Constant Pool (empty)]
+
+--------------------------------------------------------------------------------
+
+[Instructions begin]
+  0x00007f944ffd5100:   nop		word ptr [rax + rax]
+  0x00007f944ffd510b:   nop		
+[Entry Point]
+  # {method} {0x00007f9414457c30} 'readRandomUnsafe' '()J' in 'ru/b1sted/OffHeapBenchmark'
+  #           [sp+0x20]  (sp of caller)
+  0x00007f944ffd510f:   mov		r10, qword ptr [rsi]
+  0x00007f944ffd5112:   shr		r10, 0x2a
+  0x00007f944ffd5116:   cmp		r10d, dword ptr [rax + 8]
+  0x00007f944ffd511a:   jne		0x7f944f8aa760      ;   {runtime_call ic_miss_blob (shared runtime)}
+[Verified Entry Point]
+  0x00007f944ffd5120:   mov		dword ptr [rsp - 0x14000], eax
+  0x00007f944ffd5127:   push		rbp
+  0x00007f944ffd5128:   sub		rsp, 0x10
+  0x00007f944ffd512c:   cmp		dword ptr [r15 + 0x20], 3
+  0x00007f944ffd5134:   jne		0x7f944ffd52be
+  0x00007f944ffd513a:   mov		r8, rsi
+  0x00007f944ffd513d:   mov		r11d, dword ptr [rsi + 0x14]
+  0x00007f944ffd5141:   mov		r10d, dword ptr [r12 + r11*8 + 8]
+                                                            ; implicit exception: dispatches to 0x00007f944ffd5290
+  0x00007f944ffd5146:   test		r10d, r10d
+  0x00007f944ffd5149:   jbe		0x7f944ffd5290
+  0x00007f944ffd514f:   cmp		r10d, 0xf423f
+  0x00007f944ffd5156:   jbe		0x7f944ffd5290
+  0x00007f944ffd515c:   cmp		r12d, dword ptr [rsi + 0x10]
+  0x00007f944ffd5160:   je		0x7f944ffd5290
+  0x00007f944ffd5166:   movsxd		r10, dword ptr [r12 + r11*8 + 0xc]
+  0x00007f944ffd516b:   mov		rbx, qword ptr [rsi + 8]
+  0x00007f944ffd516f:   lea		rdx, [r12 + r11*8]
+  0x00007f944ffd5173:   shl		r10, 5
+  0x00007f944ffd5177:   add		r10, rbx
+  0x00007f944ffd517a:   mov		rax, qword ptr [r10]
+  0x00007f944ffd517d:   xor		rax, qword ptr [r10 + 8]
+  0x00007f944ffd5181:   xor		rax, qword ptr [r10 + 0x10]
+  0x00007f944ffd5185:   xor		rax, qword ptr [r10 + 0x18]
+  0x00007f944ffd5189:   mov		r10d, 0xfa0
+  0x00007f944ffd518f:   mov		r11d, 1
+  0x00007f944ffd5195:   jmp		0x7f944ffd523b
+  0x00007f944ffd519a:   nop		word ptr [rax + rax]
+  0x00007f944ffd51a0:   mov		r11d, r9d
+  0x00007f944ffd51a3:   movsxd		r9, dword ptr [rdx + r11*4 + 0x18]
+  0x00007f944ffd51a8:   movsxd		rsi, dword ptr [rdx + r11*4 + 0x14]
+  0x00007f944ffd51ad:   movsxd		rbp, dword ptr [rdx + r11*4 + 0x10]
+  0x00007f944ffd51b2:   movsxd		rcx, dword ptr [rdx + r11*4 + 0xc]
+  0x00007f944ffd51b7:   shl		r9, 5
+  0x00007f944ffd51bb:   add		r9, rbx
+  0x00007f944ffd51be:   shl		rcx, 5
+  0x00007f944ffd51c2:   add		rcx, rbx
+  0x00007f944ffd51c5:   mov		r13, r9
+  0x00007f944ffd51c8:   mov		r9, rcx
+  0x00007f944ffd51cb:   xor		rax, qword ptr [r9]
+  0x00007f944ffd51ce:   xor		rax, qword ptr [r9 + 8]
+  0x00007f944ffd51d2:   xor		rax, qword ptr [r9 + 0x10]
+  0x00007f944ffd51d6:   xor		rax, qword ptr [r9 + 0x18]
+  0x00007f944ffd51da:   shl		rbp, 5
+  0x00007f944ffd51de:   add		rbp, rbx
+  0x00007f944ffd51e1:   shl		rsi, 5
+  0x00007f944ffd51e5:   add		rsi, rbx
+  0x00007f944ffd51e8:   mov		r9, rbp
+  0x00007f944ffd51eb:   xor		rax, qword ptr [r9]
+  0x00007f944ffd51ee:   xor		rax, qword ptr [r9 + 8]
+  0x00007f944ffd51f2:   xor		rax, qword ptr [r9 + 0x10]
+  0x00007f944ffd51f6:   xor		rax, qword ptr [r9 + 0x18]
+  0x00007f944ffd51fa:   mov		r9, rsi
+  0x00007f944ffd51fd:   xor		rax, qword ptr [r9]
+  0x00007f944ffd5200:   xor		rax, qword ptr [r9 + 8]
+  0x00007f944ffd5204:   xor		rax, qword ptr [r9 + 0x10]
+  0x00007f944ffd5208:   xor		rax, qword ptr [r9 + 0x18]
+  0x00007f944ffd520c:   xor		rax, qword ptr [r13]
+  0x00007f944ffd5210:   xor		rax, qword ptr [r13 + 8]
+  0x00007f944ffd5214:   xor		rax, qword ptr [r13 + 0x10]
+  0x00007f944ffd5218:   xor		rax, qword ptr [r13 + 0x18]
+                                                            ;   {other}
+  0x00007f944ffd521c:   lea		r9d, [r11 + 4]
+  0x00007f944ffd5220:   cmp		r9d, edi
+  0x00007f944ffd5223:   jl		0x7f944ffd51a0
+  0x00007f944ffd5229:   mov		rcx, qword ptr [r15 + 0x30]
+                                                            ; ImmutableOopMap {r8=Oop rdx=Oop }
+                                                            ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                                                            ; - (reexecute) ru.b1sted.OffHeapBenchmark::readRandomUnsafe@94 (line 152)
+  0x00007f944ffd522d:   test		dword ptr [rcx], eax;   {poll}
+  0x00007f944ffd522f:   cmp		r9d, 0xf423d
+  0x00007f944ffd5236:   jge		0x7f944ffd5255
+  0x00007f944ffd5238:   mov		r11d, r9d
+  0x00007f944ffd523b:   mov		edi, 0xf423d
+  0x00007f944ffd5240:   sub		edi, r11d
+  0x00007f944ffd5243:   cmp		edi, 0xfa0
+  0x00007f944ffd5249:   cmova		edi, r10d
+  0x00007f944ffd524d:   add		edi, r11d
+  0x00007f944ffd5250:   jmp		0x7f944ffd51a3
+  0x00007f944ffd5255:   add		r11d, 4
+  0x00007f944ffd5259:   movsxd		r10, dword ptr [rdx + r11*4 + 0xc]
+  0x00007f944ffd525e:   shl		r10, 5
+  0x00007f944ffd5262:   add		r10, rbx
+  0x00007f944ffd5265:   xor		rax, qword ptr [r10]
+  0x00007f944ffd5268:   xor		rax, qword ptr [r10 + 8]
+  0x00007f944ffd526c:   xor		rax, qword ptr [r10 + 0x10]
+  0x00007f944ffd5270:   xor		rax, qword ptr [r10 + 0x18]
+  0x00007f944ffd5274:   inc		r11d
+  0x00007f944ffd5277:   cmp		r11d, 0xf4240
+  0x00007f944ffd527e:   jl		0x7f944ffd5259
+  0x00007f944ffd5280:   add		rsp, 0x10
+  0x00007f944ffd5284:   pop		rbp
+  0x00007f944ffd5285:   cmp		rsp, qword ptr [r15 + 0x28]
+                                                            ;   {poll_return}
+  0x00007f944ffd5289:   ja		0x7f944ffd52a8
+  0x00007f944ffd528f:   ret		
+  0x00007f944ffd5290:   mov		esi, 0xffffff6e
+  0x00007f944ffd5295:   mov		rbp, r8
+  0x00007f944ffd5298:   nop		
+  0x00007f944ffd529b:   call		0x7f944f9895e0      ; ImmutableOopMap {rbp=Oop }
+                                                            ;*if_icmpge {reexecute=1 rethrow=0 return_oop=0}
+                                                            ; - (reexecute) ru.b1sted.OffHeapBenchmark::readRandomUnsafe@7 (line 152)
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f944ffd52a0:   nop		dword ptr [rax + rax + 0x1000298]
+                                                            ;   {post_call_nop}
+  0x00007f944ffd52a8:   movabs		r10, 0x7f944ffd5285 ;   {internal_word}
+  0x00007f944ffd52b2:   mov		qword ptr [r15 + 0x510], r10
+  0x00007f944ffd52b9:   jmp		0x7f944f8acbe0      ;   {runtime_call polling_page_return_handler_blob (shared runtime)}
+  0x00007f944ffd52be:   call		0x7f944f891b60      ;   {runtime_call Stub::method_entry_barrier_stub (stub gen)}
+  0x00007f944ffd52c3:   jmp		0x7f944ffd513a
+
+=== OffHeapBenchmark::readRandomFFMConfined ===
+Compiled method (c2) 258  905       4       ru.b1sted.OffHeapBenchmark::readRandomFFMConfined (114 bytes)
+ total in heap  [0x00007f6c5ffdb288,0x00007f6c5ffdb7d8] = 1360
+ main code      [0x00007f6c5ffdb380,0x00007f6c5ffdb7a8] = 1064
+ stub code      [0x00007f6c5ffdb7a8,0x00007f6c5ffdb7b0] = 8
+ oops           [0x00007f6c5ffdb7b0,0x00007f6c5ffdb7d8] = 40
+ mutable data [0x00007f6c1c0a56d0,0x00007f6c1c0a5890] = 448
+ relocation     [0x00007f6c1c0a56d0,0x00007f6c1c0a5700] = 48
+ metadata       [0x00007f6c1c0a5700,0x00007f6c1c0a5890] = 400
+ immutable data [0x00007f6c1c0a52f0,0x00007f6c1c0a56bc] = 972
+ dependencies   [0x00007f6c1c0a52f0,0x00007f6c1c0a5378] = 136
+ nul chk table  [0x00007f6c1c0a5378,0x00007f6c1c0a5398] = 32
+ scopes pcs     [0x00007f6c1c0a5398,0x00007f6c1c0a5418] = 128
+ scopes data    [0x00007f6c1c0a5418,0x00007f6c1c0a56b8] = 672
+
+[Disassembly]
+--------------------------------------------------------------------------------
+[Constant Pool (empty)]
+
+--------------------------------------------------------------------------------
+
+[Instructions begin]
+  0x00007f6c5ffdb380:   nop		word ptr [rax + rax]
+  0x00007f6c5ffdb38b:   nop		
+[Entry Point]
+  # {method} {0x00007f6c28457f20} 'readRandomFFMConfined' '()J' in 'ru/b1sted/OffHeapBenchmark'
+  #           [sp+0x80]  (sp of caller)
+  0x00007f6c5ffdb38f:   mov		r10, qword ptr [rsi]
+  0x00007f6c5ffdb392:   shr		r10, 0x2a
+  0x00007f6c5ffdb396:   cmp		r10d, dword ptr [rax + 8]
+  0x00007f6c5ffdb39a:   jne		0x7f6c5f8aa760      ;   {runtime_call ic_miss_blob (shared runtime)}
+[Verified Entry Point]
+  0x00007f6c5ffdb3a0:   mov		dword ptr [rsp - 0x14000], eax
+  0x00007f6c5ffdb3a7:   push		rbp
+  0x00007f6c5ffdb3a8:   sub		rsp, 0x70
+  0x00007f6c5ffdb3ac:   cmp		dword ptr [r15 + 0x20], 3
+  0x00007f6c5ffdb3b4:   jne		0x7f6c5ffdb79d
+  0x00007f6c5ffdb3ba:   mov		r14, rsi
+  0x00007f6c5ffdb3bd:   mov		r10d, dword ptr [rsi + 0x14]
+  0x00007f6c5ffdb3c1:   mov		r11d, dword ptr [r12 + r10*8 + 8]
+                                                            ; implicit exception: dispatches to 0x00007f6c5ffdb741
+  0x00007f6c5ffdb3c6:   test		r11d, r11d
+  0x00007f6c5ffdb3c9:   jbe		0x7f6c5ffdb741
+  0x00007f6c5ffdb3cf:   cmp		r11d, 0xf423f
+  0x00007f6c5ffdb3d6:   jbe		0x7f6c5ffdb741
+  0x00007f6c5ffdb3dc:   mov		r8d, dword ptr [rsi + 0x1c]
+  0x00007f6c5ffdb3e0:   mov		r11d, dword ptr [r12 + r8*8 + 4]
+                                                            ; implicit exception: dispatches to 0x00007f6c5ffdb741
+  0x00007f6c5ffdb3e5:   shr		r11d, 0xa
+  0x00007f6c5ffdb3e9:   cmp		r11d, 0x432d        ;   {metadata('jdk/internal/foreign/NativeMemorySegmentImpl')}
+  0x00007f6c5ffdb3f0:   jne		0x7f6c5ffdb741
+  0x00007f6c5ffdb3f6:   lea		r9, [r12 + r8*8]
+  0x00007f6c5ffdb3fa:   mov		rcx, 0xfffffffffffffff9
+  0x00007f6c5ffdb401:   add		rcx, qword ptr [r9 + 8]
+  0x00007f6c5ffdb405:   test		rcx, rcx
+  0x00007f6c5ffdb408:   jl		0x7f6c5ffdb741
+  0x00007f6c5ffdb40e:   mov		rdi, qword ptr [r9 + 0x18]
+  0x00007f6c5ffdb412:   test		dil, 7
+  0x00007f6c5ffdb416:   jne		0x7f6c5ffdb741
+  0x00007f6c5ffdb41c:   mov		ebp, dword ptr [r9 + 0x14]
+  0x00007f6c5ffdb420:   mov		r8d, dword ptr [r12 + rbp*8 + 0x14]
+                                                            ; implicit exception: dispatches to 0x00007f6c5ffdb741
+  0x00007f6c5ffdb425:   test		r8d, r8d
+  0x00007f6c5ffdb428:   je		0x7f6c5ffdb741
+  0x00007f6c5ffdb42e:   mov		r11, r8
+  0x00007f6c5ffdb431:   shl		r11, 3
+  0x00007f6c5ffdb435:   mov		r8, qword ptr [r15 + 0x450]
+  0x00007f6c5ffdb43c:   cmp		r11, qword ptr [r8]
+  0x00007f6c5ffdb43f:   jne		0x7f6c5ffdb741
+  0x00007f6c5ffdb445:   mov		r8d, dword ptr [r12 + rbp*8 + 8]
+  0x00007f6c5ffdb44a:   test		r8d, r8d
+  0x00007f6c5ffdb44d:   jl		0x7f6c5ffdb741
+  0x00007f6c5ffdb453:   movsxd		rbx, dword ptr [r12 + r10*8 + 0xc]
+  0x00007f6c5ffdb458:   shl		rbx, 5
+  0x00007f6c5ffdb45c:   xor		r11d, r11d
+  0x00007f6c5ffdb45f:   cmp		rbx, rcx
+  0x00007f6c5ffdb462:   jae		0x7f6c5ffdb758
+  0x00007f6c5ffdb468:   lea		r8, [rbx + rdi]
+  0x00007f6c5ffdb46c:   lea		rax, [rbx + 8]
+  0x00007f6c5ffdb470:   mov		rsi, r8
+  0x00007f6c5ffdb473:   mov		r8, qword ptr [rsi]
+  0x00007f6c5ffdb476:   cmp		rax, rcx
+  0x00007f6c5ffdb479:   jae		0x7f6c5ffdb614
+  0x00007f6c5ffdb47f:   mov		rdx, qword ptr [rsi + 8]
+  0x00007f6c5ffdb483:   xor		rdx, r8
+  0x00007f6c5ffdb486:   lea		r8, [rbx + 0x10]
+  0x00007f6c5ffdb48a:   cmp		r8, rcx
+  0x00007f6c5ffdb48d:   jae		0x7f6c5ffdb658
+  0x00007f6c5ffdb493:   mov		r8, qword ptr [rsi + 0x10]
+  0x00007f6c5ffdb497:   xor		r8, rdx
+  0x00007f6c5ffdb49a:   add		rbx, 0x18
+  0x00007f6c5ffdb49e:   cmp		rbx, rcx
+  0x00007f6c5ffdb4a1:   jae		0x7f6c5ffdb69c
+  0x00007f6c5ffdb4a7:   mov		rdx, qword ptr [rsi + 0x18]
+  0x00007f6c5ffdb4ab:   xor		rdx, r8
+  0x00007f6c5ffdb4ae:   lea		rsi, [r12 + r10*8]
+  0x00007f6c5ffdb4b2:   mov		r13d, 0x7d0
+  0x00007f6c5ffdb4b8:   mov		r11d, 1
+  0x00007f6c5ffdb4be:   jmp		0x7f6c5ffdb5af
+  0x00007f6c5ffdb4c3:   mov		r11d, r9d
+  0x00007f6c5ffdb4c6:   vmovq		r9, xmm0
+  0x00007f6c5ffdb4cb:   movsxd		rbx, dword ptr [rsi + r11*4 + 0xc]
+  0x00007f6c5ffdb4d0:   shl		rbx, 5
+  0x00007f6c5ffdb4d4:   cmp		rbx, rcx
+  0x00007f6c5ffdb4d7:   jae		0x7f6c5ffdb5d3
+  0x00007f6c5ffdb4dd:   vmovq		xmm0, r9
+  0x00007f6c5ffdb4e2:   lea		r8, [rbx + rdi]
+  0x00007f6c5ffdb4e6:   lea		rax, [rbx + 8]      ;   {other}
+  0x00007f6c5ffdb4ea:   mov		r9, r8
+  0x00007f6c5ffdb4ed:   mov		r8, qword ptr [r9]
+  0x00007f6c5ffdb4f0:   xor		r8, rdx
+  0x00007f6c5ffdb4f3:   cmp		rax, rcx
+  0x00007f6c5ffdb4f6:   jae		0x7f6c5ffdb60f
+  0x00007f6c5ffdb4fc:   mov		rdx, qword ptr [r9 + 8]
+  0x00007f6c5ffdb500:   xor		rdx, r8
+  0x00007f6c5ffdb503:   lea		r8, [rbx + 0x10]
+  0x00007f6c5ffdb507:   cmp		r8, rcx
+  0x00007f6c5ffdb50a:   jae		0x7f6c5ffdb653
+  0x00007f6c5ffdb510:   mov		r8, qword ptr [r9 + 0x10]
+  0x00007f6c5ffdb514:   xor		r8, rdx
+  0x00007f6c5ffdb517:   add		rbx, 0x18
+  0x00007f6c5ffdb51b:   cmp		rbx, rcx
+  0x00007f6c5ffdb51e:   jae		0x7f6c5ffdb697
+  0x00007f6c5ffdb524:   movsxd		rbx, dword ptr [rsi + r11*4 + 0x10]
+  0x00007f6c5ffdb529:   mov		rdx, qword ptr [r9 + 0x18]
+  0x00007f6c5ffdb52d:   xor		rdx, r8
+  0x00007f6c5ffdb530:   shl		rbx, 5
+  0x00007f6c5ffdb534:   cmp		rbx, rcx
+  0x00007f6c5ffdb537:   jae		0x7f6c5ffdb5cb
+  0x00007f6c5ffdb53d:   lea		r8, [rbx + rdi]
+  0x00007f6c5ffdb541:   lea		rax, [rbx + 8]
+  0x00007f6c5ffdb545:   mov		r9, r8
+  0x00007f6c5ffdb548:   mov		r8, qword ptr [r9]
+  0x00007f6c5ffdb54b:   xor		r8, rdx
+  0x00007f6c5ffdb54e:   cmp		rax, rcx
+  0x00007f6c5ffdb551:   jae		0x7f6c5ffdb60c
+  0x00007f6c5ffdb557:   mov		rdx, qword ptr [r9 + 8]
+  0x00007f6c5ffdb55b:   xor		rdx, r8
+  0x00007f6c5ffdb55e:   lea		r8, [rbx + 0x10]
+  0x00007f6c5ffdb562:   cmp		r8, rcx
+  0x00007f6c5ffdb565:   jae		0x7f6c5ffdb650
+  0x00007f6c5ffdb56b:   mov		r8, qword ptr [r9 + 0x10]
+  0x00007f6c5ffdb56f:   xor		r8, rdx
+  0x00007f6c5ffdb572:   add		rbx, 0x18
+  0x00007f6c5ffdb576:   cmp		rbx, rcx
+  0x00007f6c5ffdb579:   jae		0x7f6c5ffdb694
+  0x00007f6c5ffdb57f:   mov		rdx, qword ptr [r9 + 0x18]
+  0x00007f6c5ffdb583:   xor		rdx, r8
+  0x00007f6c5ffdb586:   lea		r9d, [r11 + 2]
+  0x00007f6c5ffdb58a:   cmp		r9d, r10d
+  0x00007f6c5ffdb58d:   jl		0x7f6c5ffdb4c3
+  0x00007f6c5ffdb593:   mov		r8, qword ptr [r15 + 0x30]
+                                                            ; ImmutableOopMap {rsi=Oop rbp=NarrowOop r14=Oop xmm0=Oop }
+                                                            ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                                                            ; - (reexecute) ru.b1sted.OffHeapBenchmark::readRandomFFMConfined@109 (line 178)
+  0x00007f6c5ffdb597:   test		dword ptr [r8], eax ;   {poll}
+  0x00007f6c5ffdb59a:   cmp		r9d, 0xf423f
+  0x00007f6c5ffdb5a1:   jge		0x7f6c5ffdb6d4
+  0x00007f6c5ffdb5a7:   mov		r11d, r9d
+  0x00007f6c5ffdb5aa:   vmovq		r9, xmm0
+  0x00007f6c5ffdb5af:   mov		r10d, 0xf423f
+  0x00007f6c5ffdb5b5:   sub		r10d, r11d
+  0x00007f6c5ffdb5b8:   cmp		r10d, 0x7d0
+  0x00007f6c5ffdb5bf:   cmova		r10d, r13d
+  0x00007f6c5ffdb5c3:   add		r10d, r11d
+  0x00007f6c5ffdb5c6:   jmp		0x7f6c5ffdb4cb
+  0x00007f6c5ffdb5cb:   inc		r11d
+  0x00007f6c5ffdb5ce:   vmovq		r9, xmm0
+  0x00007f6c5ffdb5d3:   mov		esi, 0xffffffe4
+  0x00007f6c5ffdb5d8:   mov		ebp, r11d
+  0x00007f6c5ffdb5db:   mov		qword ptr [rsp + 8], rdx
+  0x00007f6c5ffdb5e0:   mov		qword ptr [rsp + 0x10], rbx
+  0x00007f6c5ffdb5e5:   mov		qword ptr [rsp + 0x18], rbx
+  0x00007f6c5ffdb5ea:   mov		qword ptr [rsp + 0x30], rcx
+  0x00007f6c5ffdb5ef:   mov		qword ptr [rsp + 0x38], r14
+  0x00007f6c5ffdb5f4:   mov		qword ptr [rsp + 0x48], r9
+  0x00007f6c5ffdb5f9:   mov		qword ptr [rsp + 0x50], r9
+  0x00007f6c5ffdb5fe:   nop		
+  0x00007f6c5ffdb5ff:   call		0x7f6c5f989a60      ; ImmutableOopMap {[56]=Oop [72]=Oop [80]=Oop }
+                                                            ;*invokestatic checkIndex {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkBounds@16 (line 422)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkAccessBounds@3 (line 413)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkAccess@9 (line 358)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkEnclosingLayout@10 (line 363)
+                                                            ; - java.lang.invoke.SegmentVarHandle::checkSegment@18 (line 92)
+                                                            ; - java.lang.invoke.VarHandleSegmentAsLongs::get@11 (line 59)
+                                                            ; - java.lang.invoke.VarHandleSegmentAsLongs::get@10 (line 53)
+                                                            ; - java.lang.invoke.VarHandleGuards::guard_LJ_J@49 (line 267)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::get@8 (line 800)
+                                                            ; - ru.b1sted.OffHeapBenchmark::readRandomFFMConfined@33 (line 180)
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f6c5ffdb604:   nop		dword ptr [rax + rax + 0x100037c]
+                                                            ;   {post_call_nop}
+  0x00007f6c5ffdb60c:   inc		r11d
+  0x00007f6c5ffdb60f:   vmovq		r9, xmm0
+  0x00007f6c5ffdb614:   mov		esi, 0xffffffe4
+  0x00007f6c5ffdb619:   mov		ebp, r11d
+  0x00007f6c5ffdb61c:   mov		qword ptr [rsp], rbx
+  0x00007f6c5ffdb620:   mov		qword ptr [rsp + 8], r8
+  0x00007f6c5ffdb625:   mov		qword ptr [rsp + 0x18], rax
+  0x00007f6c5ffdb62a:   mov		qword ptr [rsp + 0x20], rax
+  0x00007f6c5ffdb62f:   mov		qword ptr [rsp + 0x30], rcx
+  0x00007f6c5ffdb634:   mov		qword ptr [rsp + 0x38], r14
+  0x00007f6c5ffdb639:   mov		qword ptr [rsp + 0x48], r9
+  0x00007f6c5ffdb63e:   mov		qword ptr [rsp + 0x50], r9
+  0x00007f6c5ffdb643:   call		0x7f6c5f989a60      ; ImmutableOopMap {[56]=Oop [72]=Oop [80]=Oop }
+                                                            ;*invokestatic checkIndex {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkBounds@16 (line 422)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkAccessBounds@3 (line 413)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkAccess@9 (line 358)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::checkEnclosingLayout@10 (line 363)
+                                                            ; - java.lang.invoke.SegmentVarHandle::checkSegment@18 (line 92)
+                                                            ; - java.lang.invoke.VarHandleSegmentAsDoubles::get@11 (line 59)
+                                                            ; - java.lang.invoke.VarHandleSegmentAsDoubles::get@10 (line 53)
+                                                            ; - java.lang.invoke.VarHandleGuards::guard_LJ_D@49 (line 293)
+                                                            ; - jdk.internal.foreign.AbstractMemorySegmentImpl::get@8 (line 812)
+                                                            ; - ru.b1sted.OffHeapBenchmark::readRandomFFMConfined@54 (line 181)
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f6c5ffdb648:   nop		dword ptr [rax + rax + 0x20003c0]
+                                                            ;   {post_call_nop}
+  0x00007f6c5ffdb650:   inc		r11d
+... [truncated] ...
+
+=== VectorBenchmark::vectorBasicCosine ===
+Compiled method (c2) 154 1133       4       ru.b1sted.VectorBenchmark::vectorBasicCosine (223 bytes)
+ total in heap  [0x00007fd5e7fe8508,0x00007fd5e7fe88f8] = 1008
+ main code      [0x00007fd5e7fe8600,0x00007fd5e7fe88e0] = 736
+ stub code      [0x00007fd5e7fe88e0,0x00007fd5e7fe88e8] = 8
+ oops           [0x00007fd5e7fe88e8,0x00007fd5e7fe88f8] = 16
+ mutable data [0x00007fd584035220,0x00007fd584035390] = 368
+ relocation     [0x00007fd584035220,0x00007fd584035238] = 24
+ metadata       [0x00007fd584035238,0x00007fd584035390] = 344
+ immutable data [0x00007fd584035110,0x00007fd58403520c] = 252
+ dependencies   [0x00007fd584035110,0x00007fd584035180] = 112
+ nul chk table  [0x00007fd584035180,0x00007fd584035198] = 24
+ scopes pcs     [0x00007fd584035198,0x00007fd5840351c8] = 48
+ scopes data    [0x00007fd5840351c8,0x00007fd584035208] = 64
+
+[Disassembly]
+--------------------------------------------------------------------------------
+[Constant Pool (empty)]
+
+--------------------------------------------------------------------------------
+
+[Instructions begin]
+  0x00007fd5e7fe8600:   nop		word ptr [rax + rax]
+  0x00007fd5e7fe860b:   nop		
+[Entry Point]
+  # {method} {0x00007fd5ac4575e0} 'vectorBasicCosine' '()F' in 'ru/b1sted/VectorBenchmark'
+  #           [sp+0x80]  (sp of caller)
+  0x00007fd5e7fe860f:   mov		r10, qword ptr [rsi]
+  0x00007fd5e7fe8612:   shr		r10, 0x2a
+  0x00007fd5e7fe8616:   cmp		r10d, dword ptr [rax + 8]
+  0x00007fd5e7fe861a:   jne		0x7fd5e78aa760      ;   {runtime_call ic_miss_blob (shared runtime)}
+[Verified Entry Point]
+  0x00007fd5e7fe8620:   mov		dword ptr [rsp - 0x14000], eax
+  0x00007fd5e7fe8627:   push		rbp
+  0x00007fd5e7fe8628:   sub		rsp, 0x70
+  0x00007fd5e7fe862c:   cmp		dword ptr [r15 + 0x20], 1
+  0x00007fd5e7fe8634:   jne		0x7fd5e7fe88d6
+  0x00007fd5e7fe863a:   mov		rbx, rsi
+  0x00007fd5e7fe863d:   mov		r11d, dword ptr [rsi + 8]
+  0x00007fd5e7fe8641:   vxorps		xmm4, xmm4, xmm4
+  0x00007fd5e7fe8645:   mov		r10d, dword ptr [r12 + r11*8 + 8]
+                                                            ; implicit exception: dispatches to 0x00007fd5e7fe889b
+  0x00007fd5e7fe864a:   lea		r9d, [r10 - 7]
+  0x00007fd5e7fe864e:   test		r9d, r9d
+  0x00007fd5e7fe8651:   jl		0x7fd5e7fe889b
+  0x00007fd5e7fe8657:   cmp		r10d, 7
+  0x00007fd5e7fe865b:   je		0x7fd5e7fe889b
+  0x00007fd5e7fe8661:   add		r10d, -7
+  0x00007fd5e7fe8665:   cmp		r10d, 0x5f8
+  0x00007fd5e7fe866c:   jbe		0x7fd5e7fe889b
+  0x00007fd5e7fe8672:   mov		r8d, dword ptr [rsi + 0xc]
+  0x00007fd5e7fe8676:   mov		r10d, dword ptr [r12 + r8*8 + 8]
+                                                            ; implicit exception: dispatches to 0x00007fd5e7fe889b
+  0x00007fd5e7fe867b:   lea		ecx, [r10 - 7]
+  0x00007fd5e7fe867f:   test		ecx, ecx
+  0x00007fd5e7fe8681:   jl		0x7fd5e7fe889b
+  0x00007fd5e7fe8687:   cmp		r10d, 7
+  0x00007fd5e7fe868b:   je		0x7fd5e7fe889b
+  0x00007fd5e7fe8691:   add		r10d, -7
+  0x00007fd5e7fe8695:   cmp		r10d, 0x5f8
+  0x00007fd5e7fe869c:   jbe		0x7fd5e7fe889b
+  0x00007fd5e7fe86a2:   vmovups		ymm0, ymmword ptr [r12 + r8*8 + 0xc]
+  0x00007fd5e7fe86a9:   vmovdqu		ymm3, ymm4
+  0x00007fd5e7fe86ad:   vfmadd231ps		ymm3, ymm0, ymm0
+  0x00007fd5e7fe86b2:   vmovups		ymm1, ymmword ptr [r12 + r11*8 + 0xc]
+  0x00007fd5e7fe86b9:   vmovdqu		ymm2, ymm4
+  0x00007fd5e7fe86bd:   vfmadd231ps		ymm2, ymm1, ymm0
+  0x00007fd5e7fe86c2:   vfmadd231ps		ymm4, ymm1, ymm1
+  0x00007fd5e7fe86c7:   lea		r10, [r12 + r11*8]
+  0x00007fd5e7fe86cb:   lea		r11, [r12 + r8*8]
+  0x00007fd5e7fe86cf:   mov		r9d, 8
+  0x00007fd5e7fe86d5:   jmp		0x7fd5e7fe86e3
+  0x00007fd5e7fe86d7:   nop		word ptr [rax + rax]
+  0x00007fd5e7fe86e0:   mov		r9d, r8d
+  0x00007fd5e7fe86e3:   vmovups		ymm5, ymmword ptr [r11 + r9*4 + 0xec]
+  0x00007fd5e7fe86ed:   vmovups		ymm6, ymmword ptr [r10 + r9*4 + 0xec]
+  0x00007fd5e7fe86f7:   vmovups		ymm0, ymmword ptr [r10 + r9*4 + 0xc]
+  0x00007fd5e7fe86fe:   vmovups		ymm1, ymmword ptr [r11 + r9*4 + 0xc]
+  0x00007fd5e7fe8705:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007fd5e7fe870a:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007fd5e7fe870f:   vfmadd231ps		ymm2, ymm0, ymm1
+  0x00007fd5e7fe8714:   vmovups		ymm0, ymmword ptr [r10 + r9*4 + 0x2c]
+                                                            ;   {other}
+  0x00007fd5e7fe871b:   vmovups		ymm1, ymmword ptr [r11 + r9*4 + 0x2c]
+  0x00007fd5e7fe8722:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007fd5e7fe8727:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007fd5e7fe872c:   vfmadd231ps		ymm2, ymm0, ymm1
+  0x00007fd5e7fe8731:   vmovups		ymm0, ymmword ptr [r10 + r9*4 + 0x4c]
+  0x00007fd5e7fe8738:   vmovups		ymm1, ymmword ptr [r11 + r9*4 + 0x4c]
+  0x00007fd5e7fe873f:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007fd5e7fe8744:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007fd5e7fe8749:   vfmadd231ps		ymm2, ymm0, ymm1
+  0x00007fd5e7fe874e:   vmovups		ymm0, ymmword ptr [r10 + r9*4 + 0x6c]
+  0x00007fd5e7fe8755:   vmovups		ymm1, ymmword ptr [r11 + r9*4 + 0x6c]
+  0x00007fd5e7fe875c:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007fd5e7fe8761:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007fd5e7fe8766:   vfmadd231ps		ymm2, ymm0, ymm1
+  0x00007fd5e7fe876b:   vmovups		ymm0, ymmword ptr [r10 + r9*4 + 0x8c]
+  0x00007fd5e7fe8775:   vmovups		ymm1, ymmword ptr [r11 + r9*4 + 0x8c]
+  0x00007fd5e7fe877f:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007fd5e7fe8784:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007fd5e7fe8789:   vfmadd231ps		ymm2, ymm0, ymm1
+  0x00007fd5e7fe878e:   vmovups		ymm0, ymmword ptr [r10 + r9*4 + 0xac]
+  0x00007fd5e7fe8798:   vmovups		ymm1, ymmword ptr [r11 + r9*4 + 0xac]
+  0x00007fd5e7fe87a2:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007fd5e7fe87a7:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007fd5e7fe87ac:   vfmadd231ps		ymm2, ymm0, ymm1
+  0x00007fd5e7fe87b1:   vmovups		ymm0, ymmword ptr [r10 + r9*4 + 0xcc]
+  0x00007fd5e7fe87bb:   vmovups		ymm1, ymmword ptr [r11 + r9*4 + 0xcc]
+  0x00007fd5e7fe87c5:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007fd5e7fe87ca:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007fd5e7fe87cf:   vfmadd231ps		ymm4, ymm6, ymm6
+  0x00007fd5e7fe87d4:   vfmadd231ps		ymm3, ymm5, ymm5
+  0x00007fd5e7fe87d9:   vfmadd231ps		ymm2, ymm0, ymm1
+  0x00007fd5e7fe87de:   vfmadd231ps		ymm2, ymm6, ymm5
+  0x00007fd5e7fe87e3:   lea		r8d, [r9 + 0x40]
+  0x00007fd5e7fe87e7:   cmp		r8d, 0x5c8
+  0x00007fd5e7fe87ee:   jl		0x7fd5e7fe86e0
+  0x00007fd5e7fe87f4:   add		r9d, 0x40
+  0x00007fd5e7fe87f8:   vmovups		ymm0, ymmword ptr [r11 + r9*4 + 0xc]
+  0x00007fd5e7fe87ff:   vmovups		ymm1, ymmword ptr [r10 + r9*4 + 0xc]
+  0x00007fd5e7fe8806:   vfmadd231ps		ymm3, ymm0, ymm0
+  0x00007fd5e7fe880b:   vfmadd231ps		ymm4, ymm1, ymm1
+  0x00007fd5e7fe8810:   vfmadd231ps		ymm2, ymm1, ymm0
+  0x00007fd5e7fe8815:   add		r9d, 8              ;   {other}
+  0x00007fd5e7fe8819:   cmp		r9d, 0x600
+  0x00007fd5e7fe8820:   jl		0x7fd5e7fe87f8
+  0x00007fd5e7fe8822:   vxorps		xmm1, xmm1, xmm1
+  0x00007fd5e7fe8826:   vextractf128		xmm7, ymm3, 1
+  0x00007fd5e7fe882c:   vaddps		xmm7, xmm7, xmm3
+  0x00007fd5e7fe8830:   vpshufd		xmm6, xmm7, 0xe
+  0x00007fd5e7fe8835:   vaddps		xmm6, xmm6, xmm7
+  0x00007fd5e7fe8839:   vpshufd		xmm0, xmm6, 1
+  0x00007fd5e7fe883e:   vaddss		xmm0, xmm0, xmm6
+  0x00007fd5e7fe8842:   vextractf128		xmm7, ymm2, 1
+  0x00007fd5e7fe8848:   vaddps		xmm7, xmm7, xmm2
+  0x00007fd5e7fe884c:   vpshufd		xmm8, xmm7, 0xe
+  0x00007fd5e7fe8851:   vaddps		xmm8, xmm8, xmm7
+  0x00007fd5e7fe8855:   vpshufd		xmm3, xmm8, 1
+  0x00007fd5e7fe885b:   vaddss		xmm3, xmm3, xmm8
+  0x00007fd5e7fe8860:   vextractf128		xmm5, ymm4, 1
+  0x00007fd5e7fe8866:   vaddps		xmm5, xmm5, xmm4
+  0x00007fd5e7fe886a:   vpshufd		xmm6, xmm5, 0xe
+  0x00007fd5e7fe886f:   vaddps		xmm6, xmm6, xmm5
+  0x00007fd5e7fe8873:   vpshufd		xmm2, xmm6, 1
+  0x00007fd5e7fe8878:   vaddss		xmm2, xmm2, xmm6
+  0x00007fd5e7fe887c:   vmulss		xmm0, xmm2, xmm0
+  0x00007fd5e7fe8880:   vsqrtss		xmm0, xmm0, xmm0
+  0x00007fd5e7fe8884:   vdivss		xmm0, xmm3, xmm0
+  0x00007fd5e7fe8888:   vzeroupper		
+  0x00007fd5e7fe888b:   add		rsp, 0x70
+  0x00007fd5e7fe888f:   pop		rbp
+  0x00007fd5e7fe8890:   cmp		rsp, qword ptr [r15 + 0x28]
+                                                            ;   {poll_return}
+  0x00007fd5e7fe8894:   ja		0x7fd5e7fe88c0
+  0x00007fd5e7fe889a:   ret		
+  0x00007fd5e7fe889b:   mov		esi, 0xffffff6e
+  0x00007fd5e7fe88a0:   vmovdqu		ymmword ptr [rsp + 0x20], ymm4
+  0x00007fd5e7fe88a6:   vmovdqu		ymmword ptr [rsp + 0x40], ymm4
+  0x00007fd5e7fe88ac:   mov		rbp, rbx
+  0x00007fd5e7fe88af:   nop		
+  0x00007fd5e7fe88b0:   vzeroupper		
+  0x00007fd5e7fe88b3:   call		0x7fd5e7987f60      ; ImmutableOopMap {rbp=Oop }
+                                                            ;*if_icmpge {reexecute=1 rethrow=0 return_oop=0}
+                                                            ; - (reexecute) ru.b1sted.VectorBenchmark::vectorBasicCosine@39 (line 79)
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007fd5e7fe88b8:   nop		dword ptr [rax + rax + 0x3b0]
+                                                            ;   {post_call_nop}
+  0x00007fd5e7fe88c0:   movabs		r10, 0x7fd5e7fe8890 ;   {internal_word}
+  0x00007fd5e7fe88ca:   mov		qword ptr [r15 + 0x510], r10
+  0x00007fd5e7fe88d1:   jmp		0x7fd5e78acbe0      ;   {runtime_call polling_page_return_handler_blob (shared runtime)}
+  0x00007fd5e7fe88d6:   call		0x7fd5e7891b60      ;   {runtime_call Stub::method_entry_barrier_stub (stub gen)}
+  0x00007fd5e7fe88db:   jmp		0x7fd5e7fe863a
+
+=== VectorBenchmark::vectorUnrolled2xCosine ===
+Compiled method (c2) 157 1159       4       ru.b1sted.VectorBenchmark::vectorUnrolled2xCosine (335 bytes)
+ total in heap  [0x00007f0107febd08,0x00007f0107fec170] = 1128
+ main code      [0x00007f0107febe00,0x00007f0107fec158] = 856
+ stub code      [0x00007f0107fec158,0x00007f0107fec160] = 8
+ oops           [0x00007f0107fec160,0x00007f0107fec170] = 16
+ mutable data [0x00007f00c41f9c50,0x00007f00c41f9de0] = 400
+ relocation     [0x00007f00c41f9c50,0x00007f00c41f9c68] = 24
+ metadata       [0x00007f00c41f9c68,0x00007f00c41f9de0] = 376
+ immutable data [0x00007f00c41fa6a0,0x00007f00c41fa7cc] = 300
+ dependencies   [0x00007f00c41fa6a0,0x00007f00c41fa718] = 120
+ nul chk table  [0x00007f00c41fa718,0x00007f00c41fa730] = 24
+ scopes pcs     [0x00007f00c41fa730,0x00007f00c41fa760] = 48
+ scopes data    [0x00007f00c41fa760,0x00007f00c41fa7c8] = 104
+
+[Disassembly]
+--------------------------------------------------------------------------------
+[Constant Pool (empty)]
+
+--------------------------------------------------------------------------------
+
+[Instructions begin]
+  0x00007f0107febe00:   nop		word ptr [rax + rax]
+  0x00007f0107febe0b:   nop		
+[Entry Point]
+  # {method} {0x00007f00d04578f8} 'vectorUnrolled2xCosine' '()F' in 'ru/b1sted/VectorBenchmark'
+  #           [sp+0xe0]  (sp of caller)
+  0x00007f0107febe0f:   mov		r10, qword ptr [rsi]
+  0x00007f0107febe12:   shr		r10, 0x2a
+  0x00007f0107febe16:   cmp		r10d, dword ptr [rax + 8]
+  0x00007f0107febe1a:   jne		0x7f01078aa760      ;   {runtime_call ic_miss_blob (shared runtime)}
+[Verified Entry Point]
+  0x00007f0107febe20:   mov		dword ptr [rsp - 0x14000], eax
+  0x00007f0107febe27:   push		rbp
+  0x00007f0107febe28:   sub		rsp, 0xd0
+  0x00007f0107febe2f:   nop		
+  0x00007f0107febe30:   cmp		dword ptr [r15 + 0x20], 1
+  0x00007f0107febe38:   jne		0x7f0107fec14e
+  0x00007f0107febe3e:   mov		rbx, rsi
+  0x00007f0107febe41:   mov		r10d, dword ptr [rsi + 8]
+  0x00007f0107febe45:   vxorps		xmm3, xmm3, xmm3
+  0x00007f0107febe49:   mov		r8d, dword ptr [r12 + r10*8 + 8]
+                                                            ; implicit exception: dispatches to 0x00007f0107fec114
+  0x00007f0107febe4e:   lea		r11d, [r8 - 7]
+  0x00007f0107febe52:   test		r11d, r11d
+  0x00007f0107febe55:   jl		0x7f0107fec114
+  0x00007f0107febe5b:   cmp		r8d, 7
+  0x00007f0107febe5f:   je		0x7f0107fec114
+  0x00007f0107febe65:   add		r8d, -7
+  0x00007f0107febe69:   cmp		r8d, 0x5f0
+  0x00007f0107febe70:   jbe		0x7f0107fec114
+  0x00007f0107febe76:   mov		r11d, dword ptr [rsi + 0xc]
+  0x00007f0107febe7a:   mov		ecx, dword ptr [r12 + r11*8 + 8]
+                                                            ; implicit exception: dispatches to 0x00007f0107fec114
+  0x00007f0107febe7f:   lea		r9d, [rcx - 7]
+  0x00007f0107febe83:   test		r9d, r9d
+  0x00007f0107febe86:   jl		0x7f0107fec114
+  0x00007f0107febe8c:   cmp		ecx, 7
+  0x00007f0107febe8f:   je		0x7f0107fec114
+  0x00007f0107febe95:   add		ecx, -7
+  0x00007f0107febe98:   cmp		ecx, 0x5f0
+  0x00007f0107febe9e:   jbe		0x7f0107fec114
+  0x00007f0107febea4:   cmp		r8d, 8
+  0x00007f0107febea8:   jbe		0x7f0107fec114
+  0x00007f0107febeae:   cmp		r8d, 0x5f8
+  0x00007f0107febeb5:   jbe		0x7f0107fec114
+  0x00007f0107febebb:   cmp		ecx, 8
+  0x00007f0107febebe:   jbe		0x7f0107fec114
+  0x00007f0107febec4:   cmp		ecx, 0x5f8
+  0x00007f0107febeca:   jbe		0x7f0107fec114
+  0x00007f0107febed0:   vmovups		ymm0, ymmword ptr [r12 + r11*8 + 0x2c]
+  0x00007f0107febed7:   vmovdqu		ymm4, ymm3
+  0x00007f0107febedb:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007f0107febee0:   vmovups		ymm1, ymmword ptr [r12 + r10*8 + 0x2c]
+  0x00007f0107febee7:   vmovdqu		ymm5, ymm3
+  0x00007f0107febeeb:   vfmadd231ps		ymm5, ymm1, ymm0
+  0x00007f0107febef0:   vmovdqu		ymm6, ymm3
+  0x00007f0107febef4:   vfmadd231ps		ymm6, ymm1, ymm1
+  0x00007f0107febef9:   vmovups		ymm0, ymmword ptr [r12 + r10*8 + 0xc]
+  0x00007f0107febf00:   vmovdqu		ymm2, ymm3
+  0x00007f0107febf04:   vfmadd231ps		ymm2, ymm0, ymm0
+  0x00007f0107febf09:   vmovups		ymm1, ymmword ptr [r12 + r11*8 + 0xc]
+  0x00007f0107febf10:   vmovdqu		ymm7, ymm3
+  0x00007f0107febf14:   vfmadd231ps		ymm7, ymm0, ymm1
+  0x00007f0107febf19:   vfmadd231ps		ymm3, ymm1, ymm1;   {other}
+  0x00007f0107febf1e:   shl		r10, 3
+  0x00007f0107febf22:   shl		r11, 3
+  0x00007f0107febf26:   mov		r8d, 0x10
+  0x00007f0107febf2c:   jmp		0x7f0107febf33
+  0x00007f0107febf2e:   nop		
+  0x00007f0107febf30:   mov		r8d, ecx
+  0x00007f0107febf33:   vmovups		ymm8, ymmword ptr [r11 + r8*4 + 0xec]
+  0x00007f0107febf3d:   vmovups		ymm9, ymmword ptr [r10 + r8*4 + 0xec]
+  0x00007f0107febf47:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0xc]
+  0x00007f0107febf4e:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0xc]
+  0x00007f0107febf55:   vfmadd231ps		ymm2, ymm0, ymm0
+  0x00007f0107febf5a:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007f0107febf5f:   vfmadd231ps		ymm7, ymm0, ymm1
+  0x00007f0107febf64:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0x4c]
+  0x00007f0107febf6b:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0x4c]
+  0x00007f0107febf72:   vfmadd231ps		ymm2, ymm0, ymm0
+  0x00007f0107febf77:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007f0107febf7c:   vfmadd231ps		ymm7, ymm0, ymm1
+  0x00007f0107febf81:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0x8c]
+  0x00007f0107febf8b:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0x8c]
+  0x00007f0107febf95:   vfmadd231ps		ymm2, ymm0, ymm0
+  0x00007f0107febf9a:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007f0107febf9f:   vfmadd231ps		ymm7, ymm0, ymm1
+  0x00007f0107febfa4:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0xcc]
+  0x00007f0107febfae:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0xcc]
+  0x00007f0107febfb8:   vfmadd231ps		ymm2, ymm0, ymm0
+  0x00007f0107febfbd:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007f0107febfc2:   vfmadd231ps		ymm7, ymm0, ymm1
+  0x00007f0107febfc7:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0x2c]
+  0x00007f0107febfce:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0x2c]
+  0x00007f0107febfd5:   vfmadd231ps		ymm6, ymm0, ymm0
+  0x00007f0107febfda:   vfmadd231ps		ymm4, ymm1, ymm1
+  0x00007f0107febfdf:   vfmadd231ps		ymm5, ymm0, ymm1
+  0x00007f0107febfe4:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0x6c]
+  0x00007f0107febfeb:   vfmadd231ps		ymm6, ymm0, ymm0
+  0x00007f0107febff0:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0x6c]
+  0x00007f0107febff7:   vfmadd231ps		ymm5, ymm0, ymm1
+  0x00007f0107febffc:   vfmadd231ps		ymm4, ymm1, ymm1
+  0x00007f0107fec001:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0xac]
+  0x00007f0107fec00b:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0xac]
+  0x00007f0107fec015:   vfmadd231ps		ymm6, ymm0, ymm0;   {other}
+  0x00007f0107fec01a:   vfmadd231ps		ymm5, ymm0, ymm1
+  0x00007f0107fec01f:   vfmadd231ps		ymm4, ymm1, ymm1
+  0x00007f0107fec024:   vfmadd231ps		ymm5, ymm9, ymm8
+  0x00007f0107fec029:   vfmadd231ps		ymm4, ymm8, ymm8
+  0x00007f0107fec02e:   vfmadd231ps		ymm6, ymm9, ymm9
+  0x00007f0107fec033:   lea		ecx, [r8 + 0x40]
+  0x00007f0107fec037:   cmp		ecx, 0x5d0
+  0x00007f0107fec03d:   jl		0x7f0107febf30
+  0x00007f0107fec043:   add		r8d, 0x40
+  0x00007f0107fec047:   vmovups		ymm0, ymmword ptr [r11 + r8*4 + 0x2c]
+  0x00007f0107fec04e:   vmovups		ymm1, ymmword ptr [r10 + r8*4 + 0x2c]
+  0x00007f0107fec055:   vfmadd231ps		ymm4, ymm0, ymm0
+  0x00007f0107fec05a:   vfmadd231ps		ymm6, ymm1, ymm1
+  0x00007f0107fec05f:   vfmadd231ps		ymm5, ymm1, ymm0
+  0x00007f0107fec064:   vmovups		ymm0, ymmword ptr [r10 + r8*4 + 0xc]
+  0x00007f0107fec06b:   vmovups		ymm1, ymmword ptr [r11 + r8*4 + 0xc]
+  0x00007f0107fec072:   vfmadd231ps		ymm2, ymm0, ymm0
+  0x00007f0107fec077:   vfmadd231ps		ymm3, ymm1, ymm1
+  0x00007f0107fec07c:   vfmadd231ps		ymm7, ymm0, ymm1
+  0x00007f0107fec081:   add		r8d, 0x10
+  0x00007f0107fec085:   cmp		r8d, 0x600
+  0x00007f0107fec08c:   jl		0x7f0107fec047
+  0x00007f0107fec08e:   vaddps		ymm4, ymm3, ymm4
+  0x00007f0107fec092:   vaddps		ymm5, ymm7, ymm5
+  0x00007f0107fec096:   vaddps		ymm6, ymm2, ymm6
+  0x00007f0107fec09a:   vxorps		xmm1, xmm1, xmm1
+  0x00007f0107fec09e:   vextractf128		xmm7, ymm4, 1
+  0x00007f0107fec0a4:   vaddps		xmm7, xmm7, xmm4
+  0x00007f0107fec0a8:   vpshufd		xmm2, xmm7, 0xe
+  0x00007f0107fec0ad:   vaddps		xmm2, xmm2, xmm7
+  0x00007f0107fec0b1:   vpshufd		xmm3, xmm2, 1
+  0x00007f0107fec0b6:   vaddss		xmm3, xmm3, xmm2
+  0x00007f0107fec0ba:   vextractf128		xmm7, ymm6, 1
+  0x00007f0107fec0c0:   vaddps		xmm7, xmm7, xmm6
+  0x00007f0107fec0c4:   vpshufd		xmm4, xmm7, 0xe
+  0x00007f0107fec0c9:   vaddps		xmm4, xmm4, xmm7
+  0x00007f0107fec0cd:   vpshufd		xmm2, xmm4, 1
+  0x00007f0107fec0d2:   vaddss		xmm2, xmm2, xmm4
+  0x00007f0107fec0d6:   vmulss		xmm3, xmm2, xmm3
+  0x00007f0107fec0da:   vsqrtss		xmm3, xmm3, xmm3
+  0x00007f0107fec0de:   vextractf128		xmm4, ymm5, 1
+  0x00007f0107fec0e4:   vaddps		xmm4, xmm4, xmm5
+  0x00007f0107fec0e8:   vpshufd		xmm2, xmm4, 0xe
+  0x00007f0107fec0ed:   vaddps		xmm2, xmm2, xmm4
+  0x00007f0107fec0f1:   vpshufd		xmm0, xmm2, 1
+  0x00007f0107fec0f6:   vaddss		xmm0, xmm0, xmm2
+  0x00007f0107fec0fa:   vdivss		xmm0, xmm0, xmm3
+  0x00007f0107fec0fe:   vzeroupper		
+  0x00007f0107fec101:   add		rsp, 0xd0
+  0x00007f0107fec108:   pop		rbp
+  0x00007f0107fec109:   cmp		rsp, qword ptr [r15 + 0x28]
+                                                            ;   {poll_return}
+  0x00007f0107fec10d:   ja		0x7f0107fec138
+  0x00007f0107fec113:   ret		
+  0x00007f0107fec114:   mov		esi, 0xffffff6e
+  0x00007f0107fec119:   vmovdqu		ymmword ptr [rsp + 0x20], ymm3
+  0x00007f0107fec11f:   vmovdqu		ymmword ptr [rsp + 0x40], ymm3
+  0x00007f0107fec125:   mov		rbp, rbx
+  0x00007f0107fec128:   vzeroupper		
+  0x00007f0107fec12b:   call		0x7f0107987f60      ; ImmutableOopMap {rbp=Oop }
+                                                            ;*if_icmpge {reexecute=1 rethrow=0 return_oop=0}
+                                                            ; - (reexecute) ru.b1sted.VectorBenchmark::vectorUnrolled2xCosine@77 (line 111)
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f0107fec130:   nop		dword ptr [rax + rax + 0x428]
+                                                            ;   {post_call_nop}
+  0x00007f0107fec138:   movabs		r10, 0x7f0107fec109 ;   {internal_word}
+  0x00007f0107fec142:   mov		qword ptr [r15 + 0x510], r10
+  0x00007f0107fec149:   jmp		0x7f01078acbe0      ;   {runtime_call polling_page_return_handler_blob (shared runtime)}
+  0x00007f0107fec14e:   call		0x7f0107891b60      ;   {runtime_call Stub::method_entry_barrier_stub (stub gen)}
+  0x00007f0107fec153:   jmp		0x7f0107febe3e
+
+=== VectorBenchmark::vectorOffHeapUnrolled2xCosine ===
+Compiled method (c2) 173 1182       4       ru.b1sted.VectorBenchmark::vectorOffHeapUnrolled2xCosine (373 bytes)
+ total in heap  [0x00007f9beffee408,0x00007f9beffee980] = 1400
+ main code      [0x00007f9beffee500,0x00007f9beffee968] = 1128
+ stub code      [0x00007f9beffee968,0x00007f9beffee970] = 8
+ oops           [0x00007f9beffee970,0x00007f9beffee980] = 16
+ mutable data [0x000055e0fcc009d0,0x000055e0fcc00be0] = 528
+ relocation     [0x000055e0fcc009d0,0x000055e0fcc009f8] = 40
+ metadata       [0x000055e0fcc009f8,0x000055e0fcc00be0] = 488
+ immutable data [0x000055e0fcc00860,0x000055e0fcc009c4] = 356
+ dependencies   [0x000055e0fcc00860,0x000055e0fcc008f8] = 152
+ nul chk table  [0x000055e0fcc008f8,0x000055e0fcc00920] = 40
+ scopes pcs     [0x000055e0fcc00920,0x000055e0fcc00950] = 48
+ scopes data    [0x000055e0fcc00950,0x000055e0fcc009c0] = 112
+
+[Disassembly]
+--------------------------------------------------------------------------------
+[Constant Pool (empty)]
+
+--------------------------------------------------------------------------------
+
+[Instructions begin]
+  0x00007f9beffee500:   nop		word ptr [rax + rax]
+  0x00007f9beffee50b:   nop		
+[Entry Point]
+  # {method} {0x00007f9bb8457f18} 'vectorOffHeapUnrolled2xCosine' '()F' in 'ru/b1sted/VectorBenchmark'
+  #           [sp+0xe0]  (sp of caller)
+  0x00007f9beffee50f:   mov		r10, qword ptr [rsi]
+  0x00007f9beffee512:   shr		r10, 0x2a
+  0x00007f9beffee516:   cmp		r10d, dword ptr [rax + 8]
+  0x00007f9beffee51a:   jne		0x7f9bef8aa760      ;   {runtime_call ic_miss_blob (shared runtime)}
+[Verified Entry Point]
+  0x00007f9beffee520:   mov		dword ptr [rsp - 0x14000], eax
+  0x00007f9beffee527:   push		rbp
+  0x00007f9beffee528:   sub		rsp, 0xd0
+  0x00007f9beffee52f:   nop		
+  0x00007f9beffee530:   cmp		dword ptr [r15 + 0x20], 1
+  0x00007f9beffee538:   jne		0x7f9beffee95a
+  0x00007f9beffee53e:   mov		r9, rsi
+  0x00007f9beffee541:   mov		r10d, dword ptr [rsi + 0x14]
+  0x00007f9beffee545:   vxorps		xmm0, xmm0, xmm0
+  0x00007f9beffee549:   mov		r8d, dword ptr [r12 + r10*8 + 4]
+                                                            ; implicit exception: dispatches to 0x00007f9beffee91f
+  0x00007f9beffee54e:   shr		r8d, 0xa
+  0x00007f9beffee552:   cmp		r8d, 0x43b3         ;   {metadata('jdk/internal/foreign/NativeMemorySegmentImpl')}
+  0x00007f9beffee559:   jne		0x7f9beffee91f
+  0x00007f9beffee55f:   lea		rcx, [r12 + r10*8]
+  0x00007f9beffee563:   mov		rbx, 0xffffffffffffffe1
+  0x00007f9beffee56a:   mov		rdi, 0xffffffffffffffe1
+  0x00007f9beffee571:   add		rdi, qword ptr [rcx + 8]
+  0x00007f9beffee575:   test		rdi, rdi
+  0x00007f9beffee578:   jl		0x7f9beffee91f
+  0x00007f9beffee57e:   mov		r10d, dword ptr [rcx + 0x14]
+  0x00007f9beffee582:   mov		r8d, dword ptr [r12 + r10*8 + 0x14]
+                                                            ; implicit exception: dispatches to 0x00007f9beffee91f
+  0x00007f9beffee587:   test		r8d, r8d
+  0x00007f9beffee58a:   je		0x7f9beffee91f
+  0x00007f9beffee590:   mov		r11, r8
+  0x00007f9beffee593:   shl		r11, 3
+  0x00007f9beffee597:   mov		r8, qword ptr [r15 + 0x450]
+  0x00007f9beffee59e:   mov		rdx, qword ptr [r8]
+  0x00007f9beffee5a1:   cmp		r11, rdx
+  0x00007f9beffee5a4:   jne		0x7f9beffee91f
+  0x00007f9beffee5aa:   mov		r11d, dword ptr [r12 + r10*8 + 8]
+  0x00007f9beffee5af:   test		r11d, r11d
+  0x00007f9beffee5b2:   jl		0x7f9beffee91f
+  0x00007f9beffee5b8:   mov		r11d, dword ptr [rsi + 0x18]
+  0x00007f9beffee5bc:   mov		r10d, dword ptr [r12 + r11*8 + 4]
+                                                            ; implicit exception: dispatches to 0x00007f9beffee91f
+  0x00007f9beffee5c1:   shr		r10d, 0xa
+  0x00007f9beffee5c5:   cmp		r10d, 0x43b3        ;   {metadata('jdk/internal/foreign/NativeMemorySegmentImpl')}
+  0x00007f9beffee5cc:   jne		0x7f9beffee91f
+  0x00007f9beffee5d2:   lea		rsi, [r12 + r11*8]
+  0x00007f9beffee5d6:   add		rbx, qword ptr [rsi + 8]
+  0x00007f9beffee5da:   test		rbx, rbx
+  0x00007f9beffee5dd:   jl		0x7f9beffee91f
+  0x00007f9beffee5e3:   mov		r10d, dword ptr [rsi + 0x14]
+  0x00007f9beffee5e7:   mov		r8d, dword ptr [r12 + r10*8 + 0x14]
+                                                            ; implicit exception: dispatches to 0x00007f9beffee91f
+  0x00007f9beffee5ec:   test		r8d, r8d
+  0x00007f9beffee5ef:   je		0x7f9beffee91f
+  0x00007f9beffee5f5:   mov		r11, r8
+  0x00007f9beffee5f8:   shl		r11, 3
+  0x00007f9beffee5fc:   cmp		r11, rdx
+  0x00007f9beffee5ff:   jne		0x7f9beffee91f
+  0x00007f9beffee605:   mov		r10d, dword ptr [r12 + r10*8 + 8]
+  0x00007f9beffee60a:   test		r10d, r10d
+  0x00007f9beffee60d:   jl		0x7f9beffee91f
+  0x00007f9beffee613:   mov		r10d, 0x17c1
+  0x00007f9beffee619:   cmp		rdi, 0x17c1
+  0x00007f9beffee620:   mov		r11, rdi
+  0x00007f9beffee623:   cmovg		r11, r10
+  0x00007f9beffee627:   mov		r8d, r11d
+  0x00007f9beffee62a:   test		r8d, r8d
+  0x00007f9beffee62d:   je		0x7f9beffee91f
+  0x00007f9beffee633:   cmp		r8d, 0x17c0
+  0x00007f9beffee63a:   jbe		0x7f9beffee91f
+  0x00007f9beffee640:   cmp		rbx, 0x17c1
+  0x00007f9beffee647:   mov		r11, rbx
+  0x00007f9beffee64a:   cmovg		r11, r10
+  0x00007f9beffee64e:   mov		r11d, r11d
+  0x00007f9beffee651:   test		r11d, r11d
+  0x00007f9beffee654:   je		0x7f9beffee91f
+  0x00007f9beffee65a:   cmp		r11d, 0x17c0
+  0x00007f9beffee661:   jbe		0x7f9beffee91f
+  0x00007f9beffee667:   mov		r10d, 0x20
+  0x00007f9beffee66d:   mov		r11d, 0x17e1
+  0x00007f9beffee673:   cmp		rdi, 0x17e1
+  0x00007f9beffee67a:   cmovg		rdi, r11
+  0x00007f9beffee67e:   cmp		rdi, 0x20
+  0x00007f9beffee682:   cmovl		rdi, r10
+  0x00007f9beffee686:   mov		r8d, edi
+  0x00007f9beffee689:   cmp		r8d, 0x20
+  0x00007f9beffee68d:   je		0x7f9beffee91f
+  0x00007f9beffee693:   add		r8d, -0x20
+  0x00007f9beffee697:   cmp		r8d, 0x17c0
+  0x00007f9beffee69e:   jbe		0x7f9beffee91f
+  0x00007f9beffee6a4:   cmp		rbx, 0x17e1
+  0x00007f9beffee6ab:   cmovg		rbx, r11
+  0x00007f9beffee6af:   cmp		rbx, 0x20
+  0x00007f9beffee6b3:   cmovl		rbx, r10
+  0x00007f9beffee6b7:   mov		r10d, ebx
+  0x00007f9beffee6ba:   cmp		r10d, 0x20
+  0x00007f9beffee6be:   je		0x7f9beffee91f
+  0x00007f9beffee6c4:   add		r10d, -0x20         ;   {other}
+  0x00007f9beffee6c8:   cmp		r10d, 0x17c0
+  0x00007f9beffee6cf:   jbe		0x7f9beffee91f
+  0x00007f9beffee6d5:   mov		r10, qword ptr [rsi + 0x18]
+  0x00007f9beffee6d9:   mov		r11, qword ptr [rcx + 0x18]
+  0x00007f9beffee6dd:   mov		r8, r10
+  0x00007f9beffee6e0:   vmovups		ymm4, ymmword ptr [r8 + 0x20]
+  0x00007f9beffee6e6:   vmovdqu		ymm1, ymm0
+  0x00007f9beffee6ea:   vfmadd231ps		ymm1, ymm4, ymm4
+  0x00007f9beffee6ef:   vmovups		ymm6, ymmword ptr [r8]
+  0x00007f9beffee6f4:   vmovdqu		ymm2, ymm0
+  0x00007f9beffee6f8:   vfmadd231ps		ymm2, ymm6, ymm6
+  0x00007f9beffee6fd:   vmovups		ymm5, ymmword ptr [r11 + 0x20]
+  0x00007f9beffee703:   vmovdqu		ymm3, ymm0
+  0x00007f9beffee707:   vfmadd231ps		ymm3, ymm5, ymm4
+  0x00007f9beffee70c:   vmovdqu		ymm4, ymm0
+  0x00007f9beffee710:   vfmadd231ps		ymm4, ymm5, ymm5
+  0x00007f9beffee715:   vmovups		ymm7, ymmword ptr [r11]
+  0x00007f9beffee71a:   vmovdqu		ymm5, ymm0
+  0x00007f9beffee71e:   vfmadd231ps		ymm5, ymm7, ymm6
+  0x00007f9beffee723:   vfmadd231ps		ymm0, ymm7, ymm7
+  0x00007f9beffee728:   mov		r10d, 0x10
+  0x00007f9beffee72e:   jmp		0x7f9beffee733
+  0x00007f9beffee730:   mov		r10d, ecx
+  0x00007f9beffee733:   movsxd		r9, r10d
+  0x00007f9beffee736:   shl		r9, 2
+  0x00007f9beffee73a:   mov		rcx, r8
+  0x00007f9beffee73d:   add		rcx, r9
+  0x00007f9beffee740:   mov		rbx, r11
+  0x00007f9beffee743:   add		rbx, r9
+  0x00007f9beffee746:   vmovups		ymm6, ymmword ptr [rcx + 0x80]
+  0x00007f9beffee74e:   vmovups		ymm7, ymmword ptr [rbx + 0x80]
+  0x00007f9beffee756:   vmovups		ymm8, ymmword ptr [rbx + 0x40]
+  0x00007f9beffee75b:   vmovups		ymm9, ymmword ptr [rbx]
+  0x00007f9beffee75f:   vfmadd231ps		ymm0, ymm9, ymm9
+  0x00007f9beffee764:   vfmadd231ps		ymm0, ymm8, ymm8
+  0x00007f9beffee769:   vfmadd231ps		ymm0, ymm7, ymm7
+  0x00007f9beffee76e:   vmovups		ymm10, ymmword ptr [rbx + 0xe0]
+  0x00007f9beffee776:   vmovdqu		ymmword ptr [rsp], ymm10
+  0x00007f9beffee77b:   vmovups		ymm10, ymmword ptr [rbx + 0xa0]
+  0x00007f9beffee783:   vmovups		ymm11, ymmword ptr [rbx + 0x60]
+  0x00007f9beffee788:   vmovups		ymm12, ymmword ptr [rbx + 0x20]
+  0x00007f9beffee78d:   vmovups		ymm13, ymmword ptr [rbx + 0xc0]
+  0x00007f9beffee795:   vfmadd231ps		ymm0, ymm13, ymm13
+  0x00007f9beffee79a:   vfmadd231ps		ymm4, ymm12, ymm12
+  0x00007f9beffee79f:   vfmadd231ps		ymm4, ymm11, ymm11
+  0x00007f9beffee7a4:   vfmadd231ps		ymm4, ymm10, ymm10
+  0x00007f9beffee7a9:   vmovdqu		ymm14, ymmword ptr [rsp]
+  0x00007f9beffee7ae:   vfmadd231ps		ymm4, ymm14, ymm14
+  0x00007f9beffee7b3:   vmovups		ymm14, ymmword ptr [rcx + 0x40]
+  0x00007f9beffee7b8:   vmovups		ymm15, ymmword ptr [rcx]
+  0x00007f9beffee7bc:   vfmadd231ps		ymm5, ymm9, ymm15
+  0x00007f9beffee7c1:   vfmadd231ps		ymm5, ymm8, ymm14;   {other}
+  0x00007f9beffee7c6:   vfmadd231ps		ymm5, ymm7, ymm6
+  0x00007f9beffee7cb:   vfmadd231ps		ymm2, ymm15, ymm15
+  0x00007f9beffee7d0:   vfmadd231ps		ymm2, ymm14, ymm14
+  0x00007f9beffee7d5:   vfmadd231ps		ymm2, ymm6, ymm6
+  0x00007f9beffee7da:   vmovups		ymm14, ymmword ptr [rcx + 0xe0]
+  0x00007f9beffee7e2:   vmovups		ymm6, ymmword ptr [rcx + 0xa0]
+  0x00007f9beffee7ea:   vmovups		ymm7, ymmword ptr [rcx + 0x60]
+  0x00007f9beffee7ef:   vmovups		ymm8, ymmword ptr [rcx + 0x20]
+  0x00007f9beffee7f4:   vmovups		ymm9, ymmword ptr [rcx + 0xc0]
+  0x00007f9beffee7fc:   vfmadd231ps		ymm5, ymm13, ymm9
+  0x00007f9beffee801:   vfmadd231ps		ymm2, ymm9, ymm9
+  0x00007f9beffee806:   vfmadd231ps		ymm1, ymm8, ymm8
+  0x00007f9beffee80b:   vfmadd231ps		ymm3, ymm12, ymm8
+  0x00007f9beffee810:   vfmadd231ps		ymm1, ymm7, ymm7
+  0x00007f9beffee815:   vfmadd231ps		ymm3, ymm11, ymm7
+  0x00007f9beffee81a:   vfmadd231ps		ymm1, ymm6, ymm6
+  0x00007f9beffee81f:   vfmadd231ps		ymm3, ymm10, ymm6
+  0x00007f9beffee824:   vfmadd231ps		ymm1, ymm14, ymm14
+  0x00007f9beffee829:   vmovdqu		ymm6, ymmword ptr [rsp]
+  0x00007f9beffee82e:   vfmadd231ps		ymm3, ymm6, ymm14
+  0x00007f9beffee833:   lea		ecx, [r10 + 0x40]
+  0x00007f9beffee837:   cmp		ecx, 0x5d0
+  0x00007f9beffee83d:   jl		0x7f9beffee730
+  0x00007f9beffee843:   add		r10d, 0x40
+  0x00007f9beffee847:   movsxd		r9, r10d
+  0x00007f9beffee84a:   shl		r9, 2
+  0x00007f9beffee84e:   mov		rcx, r8
+  0x00007f9beffee851:   add		rcx, r9
+  0x00007f9beffee854:   mov		rbx, r11
+  0x00007f9beffee857:   add		rbx, r9
+  0x00007f9beffee85a:   vmovups		ymm6, ymmword ptr [rcx + 0x20]
+  0x00007f9beffee85f:   vfmadd231ps		ymm1, ymm6, ymm6
+  0x00007f9beffee864:   vmovups		ymm7, ymmword ptr [rbx + 0x20]
+  0x00007f9beffee869:   vfmadd231ps		ymm3, ymm7, ymm6
+  0x00007f9beffee86e:   vfmadd231ps		ymm4, ymm7, ymm7
+  0x00007f9beffee873:   vmovups		ymm6, ymmword ptr [rbx]
+  0x00007f9beffee877:   vfmadd231ps		ymm0, ymm6, ymm6
+  0x00007f9beffee87c:   vmovups		ymm7, ymmword ptr [rcx]
+  0x00007f9beffee880:   vfmadd231ps		ymm5, ymm6, ymm7
+  0x00007f9beffee885:   vfmadd231ps		ymm2, ymm7, ymm7
+  0x00007f9beffee88a:   add		r10d, 0x10
+  0x00007f9beffee88e:   cmp		r10d, 0x600
+  0x00007f9beffee895:   jl		0x7f9beffee847
+  0x00007f9beffee897:   vaddps		ymm2, ymm1, ymm2
+... [truncated] ...

@@ -1,0 +1,14 @@
+basted@RaptorAD
+---------------
+OS: Arch Linux x86_64
+Kernel: 7.2.14-arch1-1
+Uptime: 10 days, 07:55:18
+Processes: 1076
+Shell: zsh 5.9.2
+Locale: en_US.UTF-8
+CPU: Intel Core i5-14600KF (14) @ 5.300 GHz
+GPU: Advanced Micro Devices, Inc. [AMD/ATI] Navi 23 [Radeon RX 6650 XT / 6700S / 6800S] [0x73EF]
+RAM: 5.22 GiB / 31.17 GiB (16%)
+Swap: 1.18 GiB / 32.00 GiB (3%)
+Disk (/): 132.94 GiB / 200.74 GiB (66%) [btrfs]
+Disk (/run/media/basted/HDD): 416.56 GiB / 931.51 GiB (44%) [ntfs3]
