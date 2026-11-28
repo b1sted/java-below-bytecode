@@ -10,3 +10,5 @@
 *.yml text diff=yaml
 *.yaml text diff=yaml
 *.md text diff=markdown
+
+*.cmd text eol=crlf
