@@ -38,4 +38,4 @@ for fname in ["results/jit/layer1.txt", "results/jit/layer2.txt"]:
             out.append(f"=== {t} ===\n" + "\n".join(lines) + "\n")
 
 Path("results/jit/extracted.txt").write_text("\n".join(out))
-print("Saved:", Path("results/jit/extracted.txt").stat().st_size, "bytes")
+print("Сохранено:", Path("results/jit/extracted.txt").stat().st_size, "байт")
