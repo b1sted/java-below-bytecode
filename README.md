@@ -1,3 +1,7 @@
+> **Русская редакция.** Это снимок репозитория на момент перевода. Актуальная
+> версия — английская [`main`](https://github.com/b1sted/java-below-bytecode).
+> Issues и pull requests ведутся в `main`.
+
 <h3 align="center">Java below bytecode</h3>
 
 <p align="center">
