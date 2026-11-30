@@ -16,25 +16,25 @@ concurrency:
 
 jobs:
   build:
-    name: Сборка и тесты
+    name: Build and tests
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
-      - name: Получить исходники
+      - name: Check out sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Настроить JDK 27
+      - name: Set up JDK 27
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version-file: .java-version
           cache: maven
 
-      - name: Собрать проект и прогнать тесты
+      - name: Build the project and run tests
         run: ./mvnw -B -ntp verify
 
-      - name: Сохранить JMH-архив
+      - name: Upload the JMH archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmarks-jar
@@ -43,38 +43,38 @@ jobs:
           if-no-files-found: error
 
   smoke:
-    name: Дымовой прогон JMH
+    name: JMH smoke run
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
-      - name: Получить исходники
+      - name: Check out sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Настроить JDK 27
+      - name: Set up JDK 27
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version-file: .java-version
 
-      - name: Забрать JMH-архив
+      - name: Download the JMH archive
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: benchmarks-jar
           path: target
 
-      - name: Проверить мини-JIT на сырых опкодах
+      - name: Verify the mini-JIT with raw opcodes
         run: java --enable-native-access=ALL-UNNAMED -cp target/benchmarks.jar ru.b1sted.MachineCodeDemo
 
-      - name: Прогнать короткий набор бенчмарков
+      - name: Run a short benchmark set
         run: |
           ./scripts/run-benchmarks.sh \
             'OffHeapBenchmark.writePreallocatedFFMConfined|VectorBenchmark.vectorBasicCosine|MachineCodeBenchmark.nativeAddStandard' \
             -f 1 -wi 1 -i 1 -w 200ms -r 200ms
 
   dependencies:
-    name: Проверка зависимостей
+    name: Dependency review
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -83,7 +83,7 @@ jobs:
       pull-requests: write
 
     steps:
-      - name: Проверить изменения в зависимостях
+      - name: Review dependency changes
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high

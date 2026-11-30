@@ -8,12 +8,12 @@ import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 
 /**
- * Мини-JIT на чистой Java: выделяет страницу через {@code mmap}, кладёт в неё
- * машинный код x86-64 и вызывает её как обычную нативную функцию.
+ * A mini-JIT in pure Java: allocates a page through {@code mmap}, writes x86-64
+ * machine code into it, and calls it like a regular native function.
  *
- * <p>Страница сначала создаётся с правами RW, затем переводится в RX по правилу
- * W^X. Вызов рассчитан на System V AMD64 ABI: аргументы приходят в {@code edi}
- * и {@code esi}, результат возвращается в {@code eax}.</p>
+ * <p>The page is first created with RW permissions and then switched to RX under
+ * the W^X rule. The call follows the System V AMD64 ABI: arguments arrive in
+ * {@code edi} and {@code esi}, and the result is returned in {@code eax}.</p>
  */
 public class MachineCodeDemo {
     private static final int PROT_READ = 1;
@@ -24,7 +24,8 @@ public class MachineCodeDemo {
     private static final long PAGE_SIZE = 4096L;
 
     /**
-     * Результат исполнения кода: адрес страницы и значение, возвращённое функцией.
+     * The result of executing the code: the page address and the value returned
+     * by the function.
      */
     record Execution(long address, int result) {
     }
@@ -39,9 +40,9 @@ public class MachineCodeDemo {
     }
 
     /**
-     * Исполняет пять байтов машинного кода и возвращает результат сложения.
+     * Executes five bytes of machine code and returns the sum.
      *
-     * @return адрес страницы и значение {@code 19 + 23}, посчитанное процессором
+     * @return the page address and the value of {@code 19 + 23} computed by the CPU
      */
     static Execution executeAdd() throws Throwable {
         Linker linker = Linker.nativeLinker();
@@ -82,7 +83,7 @@ public class MachineCodeDemo {
                 )
         );
 
-        // 1. Выделяем страницу виртуальной памяти с правами RW
+        // 1. Allocate a virtual memory page with RW permissions
         MemorySegment code = (MemorySegment) mmap.invokeExact(
                 MemorySegment.NULL,
                 PAGE_SIZE,
@@ -97,7 +98,7 @@ public class MachineCodeDemo {
         code = code.reinterpret(PAGE_SIZE);
 
         try {
-            /* 2. Пишем x86-64 машинный код (System V ABI: int add(int edi, int esi))
+            /* 2. Write the x86-64 machine code (System V ABI: int add(int edi, int esi))
              *    89 F8  -> mov eax, edi
              *    01 F0  -> add eax, esi
              *    C3     -> ret
@@ -109,13 +110,13 @@ public class MachineCodeDemo {
             };
             MemorySegment.copy(opcodes, 0, code, ValueLayout.JAVA_BYTE, 0, opcodes.length);
 
-            // 3. Переводим страницу в RX (W^X: запрещаем запись, разрешаем исполнение)
+            // 3. Switch the page to RX (W^X: forbid writes, allow execution)
             int mprotectRes = (int) mprotect.invokeExact(code, PAGE_SIZE, PROT_READ | PROT_EXEC);
             if (mprotectRes != 0) {
                 throw new IllegalStateException("mprotect failed: " + mprotectRes);
             }
 
-            // 4. Вызываем участок памяти как функцию
+            // 4. Call the memory region as a function
             MethodHandle nativeAdd = linker.downcallHandle(
                     code,
                     FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT)
@@ -124,7 +125,7 @@ public class MachineCodeDemo {
             int result = (int) nativeAdd.invokeExact(19, 23);
             return new Execution(code.address(), result);
         } finally {
-            // 5. Освобождаем страницу виртуальной памяти
+            // 5. Release the virtual memory page
             int munmapRes = (int) munmap.invokeExact(code, PAGE_SIZE);
             if (munmapRes != 0) {
                 System.err.println("munmap failed: " + munmapRes);

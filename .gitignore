@@ -1,13 +1,13 @@
-# Артефакты сборки Maven
+# Maven build artifacts
 target/
 *.class
 
-# Виртуальные окружения и кэш Python
+# Python virtual environments and caches
 .venv/
 __pycache__/
 *.py[cod]
 
-# Локальные результаты прогонов: эталонные логи лежат в results/
+# Local run results: the reference logs live in results/
 results.csv
 jmh-result.*
 *.jfr
@@ -15,10 +15,10 @@ jmh-result.*
 hs_err_pid*.log
 replay_pid*.log
 
-# Maven Wrapper: скрипты и свойства версионируются, дистрибутив — нет
+# Maven Wrapper: scripts and properties are versioned, the distribution is not
 .mvn/wrapper/maven-wrapper.jar
 
-# IDE и файлы операционной системы
+# IDEs and operating system files
 .idea/
 *.iml
 *.ipr

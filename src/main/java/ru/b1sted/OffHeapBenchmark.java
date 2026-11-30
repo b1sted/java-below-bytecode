@@ -26,7 +26,7 @@ import sun.misc.Unsafe;
 @State(Scope.Thread)
 @Warmup(iterations = 5, time = 1)
 @Measurement(iterations = 10, time = 1)
-// В современных JDK для Unsafe нужен явный флаг допуска
+// Modern JDKs require an explicit access flag for Unsafe
 @Fork(value = 2, jvmArgsAppend = {"--sun-misc-unsafe-memory-access=allow"})
 public class OffHeapBenchmark {
     private static final int RECORDS = 1_000_000;
@@ -36,7 +36,7 @@ public class OffHeapBenchmark {
     private Unsafe unsafe;
     private int[] randomIndices;
 
-    // Заранее выделенные буферы для честного сравнения записи и чтения
+    // Pre-allocated buffers for a fair comparison of writes and reads
     private long unsafePtr;
     private Arena confinedArena;
     private MemorySegment confinedSeg;
@@ -65,7 +65,7 @@ public class OffHeapBenchmark {
         sharedArena = Arena.ofShared();
         sharedSeg = sharedArena.allocate(MEMORY_SIZE);
 
-        // WARNING: globalArena не освобождает память, выделяем 1 раз за Trial
+        // WARNING: globalArena never frees memory, so allocate once per trial
         globalSeg = Arena.global().allocate(MEMORY_SIZE);
     }
 
@@ -78,7 +78,7 @@ public class OffHeapBenchmark {
 
     /*
      * =================================================================
-     * 1. Аллокация + запись (включая цену обязательного зануления в FFM)
+     * 1. Allocation + write (including the cost of mandatory zeroing in FFM)
      * =================================================================
      */
 
@@ -119,7 +119,7 @@ public class OffHeapBenchmark {
 
     /*
      * =================================================================
-     * 2. Чистая последовательная запись (без аллокации и memset)
+     * 2. Pure sequential write (no allocation and no memset)
      * =================================================================
      */
 
@@ -147,7 +147,7 @@ public class OffHeapBenchmark {
 
     /*
      * =================================================================
-     * 3. Случайное чтение: раскладываем цену безопасности по слоям
+     * 3. Random read: breaking the safety cost down by layer
      * =================================================================
      */
 

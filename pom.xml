@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>Java below bytecode</name>
-    <description>JMH-бенчмарки off-heap памяти, Vector API и сырых опкодов x86-64 на OpenJDK 27.</description>
+    <description>JMH benchmarks for off-heap memory, the Vector API, and raw x86-64 opcodes on OpenJDK 27.</description>
     <url>https://github.com/b1sted/java-below-bytecode</url>
 
     <licenses>
@@ -24,8 +24,8 @@
     <developers>
         <developer>
             <id>b1sted</id>
-            <name>Никита Мандрыкин</name>
-            <url>https://basted.ru</url>
+            <name>Nikita Mandrykin</name>
+            <url>https://basted.dev</url>
         </developer>
     </developers>
 

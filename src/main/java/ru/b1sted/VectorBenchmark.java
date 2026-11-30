@@ -99,7 +99,7 @@ public class VectorBenchmark {
         return dot / (float) Math.sqrt(normA * normB);
     }
 
-    // Разрыв цепочки зависимостей FMA: 2 независимых аккумулятора (heap)
+    // Break the FMA dependency chain: two independent accumulators (heap)
     @Benchmark
     public float vectorUnrolled2xCosine() {
         int i = 0;
@@ -139,7 +139,7 @@ public class VectorBenchmark {
         return dot / (float) Math.sqrt(normA * normB);
     }
 
-    // Комбо: Off-heap MemorySegment + AVX2 без копирования в heap
+    // Combo: off-heap MemorySegment + AVX2 without copying into the heap
     @Benchmark
     public float vectorOffHeapCosine() {
         int i = 0;
@@ -173,7 +173,7 @@ public class VectorBenchmark {
         return dot / (float) Math.sqrt(normA * normB);
     }
 
-    // Комбо x2: Off-heap MemorySegment + 2x развёртка FMA на AVX2
+    // Combo x2: off-heap MemorySegment + 2× FMA unrolling on AVX2
     @Benchmark
     public float vectorOffHeapUnrolled2xCosine() {
         int i = 0;

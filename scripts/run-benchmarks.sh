@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Запуск JMH-бенчмарков с флагами, которые нужны OffHeapBenchmark,
-# VectorBenchmark и MachineCodeBenchmark.
+# Run the JMH benchmarks with the flags required by OffHeapBenchmark,
+# VectorBenchmark, and MachineCodeBenchmark.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,7 +13,7 @@ else
 fi
 
 if [[ ! -f "$JAR" ]]; then
-    echo "Не найден $JAR. Сначала выполните ./mvnw package." >&2
+    echo "$JAR not found. Run ./mvnw package first." >&2
     exit 1
 fi
 
@@ -21,7 +21,7 @@ JAVA_VERSION="$("$JAVA_BIN" -XshowSettings:properties -version 2>&1 \
     | awk -F'= ' '/java.specification.version/ {print $2}')"
 
 if [[ "${JAVA_VERSION%%.*}" -lt 27 ]]; then
-    echo "Нужен OpenJDK 27 или новее, найден Java $JAVA_VERSION." >&2
+    echo "OpenJDK 27 or newer is required; found Java $JAVA_VERSION." >&2
     exit 1
 fi
 

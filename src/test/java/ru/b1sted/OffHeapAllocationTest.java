@@ -9,8 +9,8 @@ import java.lang.foreign.ValueLayout;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Фиксирует обещание FFM API, на котором держится разбор цены аллокации:
- * {@code Arena.allocate} возвращает полностью занулённый сегмент.
+ * Pins down the FFM API guarantee behind the allocation cost analysis:
+ * {@code Arena.allocate} returns a fully zeroed segment.
  */
 class OffHeapAllocationTest {
 

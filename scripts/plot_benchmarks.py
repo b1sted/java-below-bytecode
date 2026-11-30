@@ -10,17 +10,17 @@ import numpy as np
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = BASE_DIR / "plots"
 
-# Высококонтрастная академическая палитра (читается и в цвете, и в ч/б)
-COLOR_UNSAFE = "#1f77b4"     # Темно-синий
-COLOR_FFM = "#d62728"        # Бордово-красный
-COLOR_SCALAR = "#444444"     # Графитовый
-COLOR_VECTOR = "#1f77b4"     # Темно-синий
-COLOR_OFFHEAP = "#2ca02c"    # Лесной зеленый
-COLOR_UNROLLED = "#d62728"   # Бордово-красный
+# High-contrast academic palette (readable both in color and in grayscale)
+COLOR_UNSAFE = "#1f77b4"     # Dark blue
+COLOR_FFM = "#d62728"        # Burgundy red
+COLOR_SCALAR = "#444444"     # Graphite
+COLOR_VECTOR = "#1f77b4"     # Dark blue
+COLOR_OFFHEAP = "#2ca02c"    # Forest green
+COLOR_UNROLLED = "#d62728"   # Burgundy red
 
 
 def setup_academic_style():
-    """Настройка стилей по стандартам научных публикаций (IEEE / Springer / РАН)."""
+    """Configure styles to match scientific publication standards."""
     plt.rcParams.update(
         {
             "font.family": "serif",
@@ -49,20 +49,20 @@ def setup_academic_style():
 
 
 def save_academic_figure(fig, basename: str):
-    """Экспорт во все форматы (PDF, EPS, SVG, PNG 600 DPI)."""
+    """Export to every format (PDF, EPS, SVG, PNG at 600 DPI)."""
     for ext in ["pdf", "eps", "svg", "png"]:
         path = OUTPUT_DIR / f"{basename}.{ext}"
         fig.savefig(path, dpi=600 if ext == "png" else None)
-    print(f"[OK] Сохранён: {basename} (pdf, eps, svg, png)")
+    print(f"[OK] Saved: {basename} (pdf, eps, svg, png)")
 
 
 # -----------------------------------------------------------------------------
-# Рис. 1: Последовательная запись Off-heap (эффект скрытого memset в FFM)
+# Fig. 1: sequential off-heap write (the effect of the hidden memset in FFM)
 # -----------------------------------------------------------------------------
 def plot_offheap_write():
     categories = [
-        "Аллокация 32 МБ\n+ запись + освобождение",
-        "Чистая запись\nв выделенный буфер",
+        "Allocate 32 MB\n+ write + free",
+        "Pure write\nto a preallocated buffer",
     ]
     unsafe_means = [1186.669, 1189.424]
     unsafe_errs = [10.964, 31.252]
@@ -131,7 +131,7 @@ def plot_offheap_write():
     ax.set_xticks(x)
     ax.set_xticklabels(categories, fontweight="bold")
     ax.set_ylim(0, 2600)
-    ax.set_ylabel("Среднее время выполнения, мкс/оп")
+    ax.set_ylabel("Average execution time, µs/op")
     ax.grid(True, axis="y", zorder=0)
     ax.legend(loc="upper right")
 
@@ -140,7 +140,7 @@ def plot_offheap_write():
 
 
 # -----------------------------------------------------------------------------
-# Рис. 2: Случайное чтение Off-heap (Unsafe против трех видов Arena)
+# Fig. 2: random off-heap read (Unsafe vs the three Arena kinds)
 # -----------------------------------------------------------------------------
 def plot_offheap_random_read():
     labels = [
@@ -193,7 +193,7 @@ def plot_offheap_random_read():
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontweight="bold")
     ax.set_ylim(0, 6200)
-    ax.set_ylabel("Время 1 млн структур (4 млн чтений), мкс/оп")
+    ax.set_ylabel("Time for 1M structures (4M reads), µs/op")
     ax.grid(True, axis="y", zorder=0)
 
     save_academic_figure(fig, "fig2_offheap_random_read")
@@ -201,11 +201,11 @@ def plot_offheap_random_read():
 
 
 # -----------------------------------------------------------------------------
-# Рис. 3: Косинусное сходство (n = 1536 float, AVX2 на Intel Core i5-14600KF)
+# Fig. 3: cosine similarity (n = 1536 floats, AVX2 on Intel Core i5-14600KF)
 # -----------------------------------------------------------------------------
 def plot_vector_cosine():
     labels = [
-        "Скалярный\n(C2, heap)",
+        "Scalar\n(C2, heap)",
         "AVX2 1×\n(heap)",
         "AVX2 1×\n(off-heap)",
         "AVX2 2× FMA\n(off-heap)",
@@ -240,7 +240,7 @@ def plot_vector_cosine():
     for idx, (bar, err) in enumerate(zip(bars, errs)):
         h = bar.get_height()
         speedup = baseline / h
-        label_txt = f"{h:.2f} нс\n(1.00×)" if idx == 0 else f"{h:.2f} нс\n({speedup:.2f}×)"
+        label_txt = f"{h:.2f} ns\n(1.00×)" if idx == 0 else f"{h:.2f} ns\n({speedup:.2f}×)"
         ax.text(
             bar.get_x() + bar.get_width() / 2,
             h + err + 18,
@@ -254,7 +254,7 @@ def plot_vector_cosine():
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontweight="bold")
     ax.set_ylim(0, 980)
-    ax.set_ylabel("Время вычисления, нс/оп")
+    ax.set_ylabel("Computation time, ns/op")
     ax.grid(True, axis="y", zorder=0)
 
     save_academic_figure(fig, "fig3_vector_cosine")
@@ -262,14 +262,14 @@ def plot_vector_cosine():
 
 
 # -----------------------------------------------------------------------------
-# Рис. 4: Цена пересечения границы JVM (Java vs сырые опкоды x86-64 через FFM)
+# Fig. 4: the cost of crossing the JVM boundary (Java vs raw x86-64 opcodes via FFM)
 # -----------------------------------------------------------------------------
 def plot_machine_code():
     labels = [
         "Java\n(inline C2)",
         "Java\n(@DontInline)",
         "FFM x86-64\ncritical(false)",
-        "FFM x86-64\n(стандартный)",
+        "FFM x86-64\n(standard)",
     ]
     means = [0.337, 0.692, 1.728, 5.396]
     errs = [0.006, 0.001, 0.020, 0.083]
@@ -300,7 +300,7 @@ def plot_machine_code():
     for idx, (bar, err) in enumerate(zip(bars, errs)):
         h = bar.get_height()
         ratio = h / baseline
-        label_txt = f"{h:.3f} нс\n(1.00×)" if idx == 0 else f"{h:.3f} нс\n({ratio:.2f}×)"
+        label_txt = f"{h:.3f} ns\n(1.00×)" if idx == 0 else f"{h:.3f} ns\n({ratio:.2f}×)"
         ax.text(
             bar.get_x() + bar.get_width() / 2,
             h + err + 0.13,
@@ -314,7 +314,7 @@ def plot_machine_code():
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontweight="bold")
     ax.set_ylim(0, 6.6)
-    ax.set_ylabel("Время вызова (19 + 23), нс/оп")
+    ax.set_ylabel("Call time (19 + 23), ns/op")
     ax.grid(True, axis="y", zorder=0)
 
     save_academic_figure(fig, "fig4_machine_code")
@@ -330,7 +330,7 @@ def main():
     plot_vector_cosine()
     plot_machine_code()
 
-    print(f"\nВсе графики сгенерированы в каталоге '{OUTPUT_DIR}/'.")
+    print(f"\nAll plots written to '{OUTPUT_DIR}/'.")
 
 
 if __name__ == "__main__":

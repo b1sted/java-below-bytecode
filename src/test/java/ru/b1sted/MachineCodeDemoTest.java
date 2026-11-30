@@ -8,20 +8,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * Дымовая проверка мини-JIT: страница, полученная через {@code mmap},
- * переводится в RX и исполняется как функция System V AMD64 ABI.
+ * Smoke check for the mini-JIT: a page obtained through {@code mmap} is switched
+ * to RX and executed as a System V AMD64 ABI function.
  */
 @EnabledOnOs(OS.LINUX)
 class MachineCodeDemoTest {
 
     @Test
     void executesRawX8664Opcodes() throws Throwable {
-        assumeTrue(isX8664(), "Мини-JIT рассчитан на x86-64 и System V AMD64 ABI");
+        assumeTrue(isX8664(), "the mini-JIT targets x86-64 and the System V AMD64 ABI");
 
         MachineCodeDemo.Execution execution = MachineCodeDemo.executeAdd();
 
         assertEquals(42, execution.result());
-        assumeTrue(execution.address() > 0, "mmap должен вернуть валидный адрес");
+        assumeTrue(execution.address() > 0, "mmap must return a valid address");
     }
 
     private static boolean isX8664() {

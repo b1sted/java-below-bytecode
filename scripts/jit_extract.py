@@ -16,14 +16,14 @@ for fname in ["results/jit/layer1.txt", "results/jit/layer2.txt"]:
     if not p.exists():
         continue
     text = p.read_text(errors="replace")
-    # Режем по заголовкам компиляции HotSpot
+    # Split on HotSpot compilation headers
     blocks = re.split(r"(?=Compiled method \(c2\))", text)
     found = {}
     for b in blocks:
         first_line = b.splitlines()[0] if b else ""
         for t in targets:
             if t in first_line:
-                found[t] = b  # сохраняем последний (финальный) C2-вариант
+                found[t] = b  # keep the last (final) C2 version
 
     for t in targets:
         if t in found:
@@ -38,4 +38,4 @@ for fname in ["results/jit/layer1.txt", "results/jit/layer2.txt"]:
             out.append(f"=== {t} ===\n" + "\n".join(lines) + "\n")
 
 Path("results/jit/extracted.txt").write_text("\n".join(out))
-print("Сохранено:", Path("results/jit/extracted.txt").stat().st_size, "байт")
+print("Saved:", Path("results/jit/extracted.txt").stat().st_size, "bytes")

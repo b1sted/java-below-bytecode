@@ -5,9 +5,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Проверяет, что все варианты косинусного сходства считают то же самое,
- * что и скалярный цикл. Разный порядок сложений даёт небольшую разницу
- * в младших битах {@code float}, поэтому сравнение идёт с допуском.
+ * Checks that every cosine similarity variant computes the same result as the
+ * scalar loop. A different summation order introduces a small difference in the
+ * low bits of {@code float}, so the comparison uses a tolerance.
  */
 class VectorBenchmarkTest {
 
